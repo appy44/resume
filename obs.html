@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Enterprise Observability</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font: 14px/1.5 system-ui, sans-serif;
+            color: #172033;
+            background: #f6f7f9;
+            margin: 0;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 6px;
+        }
+
+        h2 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 28px 0 12px;
+        }
+
+        p {
+            margin: 6px 0 14px;
+            color: #536174;
+        }
+
+        .wrap {
+            overflow: auto;
+            border: 1px solid #dbe1e8;
+            border-radius: 6px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 780px;
+        }
+
+        th, td {
+            text-align: left;
+            vertical-align: top;
+            padding: 12px;
+            border-bottom: 1px solid #e1e6ed;
+        }
+
+        th {
+            background: #edf1f5;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #475569;
+            letter-spacing: 0.3px;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            width: 20%;
+        }
+
+        td:nth-child(2) {
+            width: 35%;
+        }
+
+        td:nth-child(3) {
+            width: 20%;
+        }
+
+        th.check,
+        td.check {
+            text-align: center;
+            width: 75px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        textarea {
+            width: 100%;
+            min-width: 150px;
+            min-height: 55px;
+            resize: vertical;
+            font: inherit;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 7px;
+            background: transparent;
+            color: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #64748b;
+        }
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+
+        .diagram {
+            border: 2px solid #9333ea;
+            border-radius: 8px;
+            padding: 18px;
+            background: white;
+            text-align: center;
+        }
+
+        .node {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 16px;
+            background: #fff;
+        }
+
+        .node strong {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .purple {
+            border-color: #9333ea;
+            background: #faf5ff;
+        }
+
+        .green {
+            border: 2px solid #16a34a;
+            background: #f0fdf4;
+        }
+
+        .red {
+            border: 2px solid #dc2626;
+            background: #fef2f2;
+        }
+
+        .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .arrow {
+            color: #64748b;
+            margin: 10px;
+            font-size: 13px;
+        }
+
+        .foundation {
+            margin-top: 12px;
+            background: #f8fafc;
+        }
+
+        .small {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        footer {
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                padding: 15px;
+            }
+
+            .pair {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            main {
+                padding: 0;
+            }
+
+            .wrap {
+                overflow: visible;
+            }
+
+            table {
+                min-width: 0;
+            }
+
+            textarea {
+                min-width: 0;
+            }
+
+            tr, .node {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>Enterprise Observability</h1>
+
+    <p>
+        Proposed implementation boundaries, automation
+        and capability gaps.
+    </p>
+
+    <!-- SECTION 1 -->
+
+    <h2>1. Capability and Implementation Responsibility</h2>
+
+    <div class="wrap">
+        <table id="capabilityTable">
+            <thead>
+                <tr>
+                    <th>Capability</th>
+                    <th>Revised Remarks</th>
+                    <th>Implementation Location</th>
+                    <th class="check">Checked</th>
+                    <th>Review Remarks</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+
+    <!-- SECTION 2 -->
+
+    <h2>2. Responsibility Visualization</h2>
+
+    <div class="diagram">
+
+        <div class="node purple">
+            <strong>
+                Enterprise Business Observability — Dynatrace
+            </strong>
+
+            Business SLIs/SLOs ·
+            End-to-End Dashboards ·
+            Business Alerts ·
+            Cross-Application Correlation
+        </div>
+
+        <div class="arrow">
+            ↑ Authorized Telemetry Ingestion ·
+            Business Events · Trace Context ↑
+        </div>
+
+        <div class="pair">
+
+            <div class="node green">
+                <strong>Application A — AWS Account A</strong>
+
+                Application Metrics<br>
+                Application SLIs/SLOs<br>
+                CloudWatch Dashboards and Alerts<br>
+                Infrastructure Metrics
+            </div>
+
+            <div class="node red">
+                <strong>Application B — AWS Account B</strong>
+
+                Application Metrics<br>
+                Application SLIs/SLOs<br>
+                CloudWatch Dashboards and Alerts<br>
+                Infrastructure Metrics
+            </div>
+
+        </div>
+
+        <div class="arrow">
+            ↑ Reusable Instrumentation and Provisioning ↑
+        </div>
+
+        <div class="pair">
+
+            <div class="node">
+                <strong>CDK Construct Library</strong>
+
+                Infrastructure Monitoring<br>
+                Dashboard Provisioning<br>
+                Alarm Provisioning<br>
+                Supported SLO Configuration<br>
+                IAM and Access Configuration
+            </div>
+
+            <div class="node">
+                <strong>DDD Shared Library / OpenTelemetry</strong>
+
+                Application Metric Instrumentation<br>
+                Structured Logging<br>
+                Distributed Tracing<br>
+                Trace Context Propagation<br>
+                Business Event Interfaces
+            </div>
+
+        </div>
+
+        <div class="arrow">
+            ↑ Implementation Assistance and Validation ↑
+        </div>
+
+        <div class="pair">
+
+            <div class="node">
+                <strong>DDD AI Skill Repository</strong>
+
+                Identify Applicable Metrics<br>
+                Collect SLI/SLO Requirements<br>
+                Generate Instrumentation Code<br>
+                Generate CDK Configuration<br>
+                Assist Implementation
+            </div>
+
+            <div class="node">
+                <strong>CI/CD Validation</strong>
+
+                Validate Required Configuration<br>
+                Enforce Telemetry Standards<br>
+                Validate Naming Conventions<br>
+                Detect Missing Required Instrumentation<br>
+                Execute Automated Compliance Checks
+            </div>
+
+        </div>
+
+        <div class="arrow">
+            ↑ Common Standards and Governance ↑
+        </div>
+
+        <div class="node foundation">
+            <strong>Enterprise Observability Standards</strong>
+
+            Metric Catalog ·
+            Telemetry Contract ·
+            SLI Formulas ·
+            SLO Policies ·
+            Naming Conventions ·
+            Correlation Standards
+        </div>
+
+    </div>
+
+    <p class="small">
+        Application and infrastructure instrumentation provide
+        the foundation for enterprise observability.
+        Business observability additionally requires business-specific
+        events and correlation. Trace propagation is a cross-cutting
+        concern from the first implementation phase.
+        AWS account boundaries are illustrative.
+        Dynatrace telemetry ingestion requires explicit configuration.
+    </p>
+
+
+    <!-- SECTION 3 -->
+
+    <h2>3. Automation Assessment</h2>
+
+    <div class="wrap">
+        <table id="automationTable">
+            <thead>
+                <tr>
+                    <th>Capability</th>
+                    <th>Automation Potential</th>
+                    <th>Human Input Required</th>
+                    <th class="check">Checked</th>
+                    <th>Review Remarks</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+
+    <!-- SECTION 4 -->
+
+    <h2>4. Additional Capabilities</h2>
+
+    <div class="wrap">
+        <table id="additionalTable">
+            <thead>
+                <tr>
+                    <th>Capability</th>
+                    <th>Proposed Responsibility</th>
+                    <th>Implementation Remarks</th>
+                    <th class="check">Checked</th>
+                    <th>Review Remarks</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <footer>
+        Proposed architecture based on the reported current state.
+        Existing implementations and organizational approvals
+        require validation.
+    </footer>
+
+</main>
+
+
+<script>
+
+    // --------------------------------------------
+    // CAPABILITY AND IMPLEMENTATION RESPONSIBILITY
+    // --------------------------------------------
+
+    const capabilities = [
+
+        [
+            "Local application SLIs/SLOs",
+            "Provision supported SLI calculations and SLO configurations through CDK. Custom application metrics require runtime instrumentation. Application owners define objectives and evaluation windows.",
+            "CDK + Shared Library"
+        ],
+
+        [
+            "Local dashboards and alerts",
+            "CDK-based implementation already exists, as reported. Assess reusability and standardization across applications.",
+            "CDK"
+        ],
+
+        [
+            "Infrastructure observability",
+            "Reference native AWS metrics through CDK to provision dashboards and alarms. Additional instrumentation or configuration may be required.",
+            "CDK + Runtime Instrumentation where required"
+        ],
+
+        [
+            "Business SLIs/SLOs",
+            "Define and configure in Dynatrace using relevant correlated telemetry and business events. Business owners define success criteria.",
+            "Dynatrace + Business/Application Teams"
+        ],
+
+        [
+            "Business dashboards and alerts",
+            "Configure cross-application dashboards and alerts using business outcome metrics and correlation.",
+            "Dynatrace"
+        ],
+
+        [
+            "Trace context propagation",
+            "Partially implemented in the shared library, as reported. Identify and address missing synchronous and asynchronous propagation paths.",
+            "Shared Library + OpenTelemetry"
+        ],
+
+        [
+            "Telemetry contract",
+            "Define enterprise telemetry standards and implement common instrumentation through shared libraries, configuration and automated validation.",
+            "Standards + Shared Library + CDK + AI Skills + CI/CD"
+        ]
+
+    ];
+
+
+    // --------------------------------------------
+    // AUTOMATION ASSESSMENT
+    // --------------------------------------------
+
+    const automation = [
+
+        [
+            "Standard infrastructure metrics",
+            "High",
+            "Resource selection and coverage"
+        ],
+
+        [
+            "Standard API metrics",
+            "High",
+            "Application configuration and exclusions"
+        ],
+
+        [
+            "Dashboard generation",
+            "High",
+            "Dashboard requirements"
+        ],
+
+        [
+            "Alarm generation",
+            "High",
+            "Thresholds, severity and routing"
+        ],
+
+        [
+            "Trace propagation",
+            "High for supported integrations",
+            "Unsupported paths and integration tests"
+        ],
+
+        [
+            "Telemetry contract enforcement",
+            "High for machine-checkable rules",
+            "Standards definition and exceptions"
+        ],
+
+        [
+            "Application SLO configuration",
+            "High",
+            "Reliability targets and evaluation windows"
+        ],
+
+        [
+            "Business metric instrumentation",
+            "Partial",
+            "Business semantics and event placement"
+        ],
+
+        [
+            "Business SLO definition",
+            "Partial",
+            "Business objectives and eligible population"
+        ],
+
+        [
+            "End-to-end business correlation",
+            "Partial",
+            "Journey mapping and correlation rules"
+        ]
+
+    ];
+
+
+    // --------------------------------------------
+    // ADDITIONAL CAPABILITIES
+    // --------------------------------------------
+
+    const additionalCapabilities = [
+
+        [
+            "Business event instrumentation",
+            "Application Team + Shared Library",
+            "Capture business milestones and outcomes with agreed event schemas."
+        ],
+
+        [
+            "Business transaction correlation",
+            "Application Team + Dynatrace",
+            "Use consistent business transaction identifiers. A business journey may span multiple technical traces."
+        ],
+
+        [
+            "Telemetry ingestion",
+            "Platform Team",
+            "Establish authorized telemetry delivery to Dynatrace. Validate coverage, security and cost."
+        ],
+
+        [
+            "Standards enforcement",
+            "DDD AI Skills + CI/CD",
+            "AI assists implementation. Deterministic CI/CD checks enforce machine-checkable standards."
+        ],
+
+        [
+            "Alert ownership and routing",
+            "Application and Business Teams",
+            "Define notification destinations, severity, escalation and duplicate-alert handling."
+        ]
+
+    ];
+
+
+    // --------------------------------------------
+    // LOCAL STORAGE
+    // --------------------------------------------
+
+    const storageKey = "obs-review-simple-v1";
+
+    let state = {};
+
+    try {
+        state = JSON.parse(
+            localStorage.getItem(storageKey) || "{}"
+        ) || {};
+    } catch (error) {
+        console.warn("Unable to load review data.", error);
+    }
+
+
+    function saveField(key, value) {
+
+        state[key] = value;
+
+        try {
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(state)
+            );
+        } catch (error) {
+            console.warn("Unable to save review data.", error);
+        }
+
+    }
+
+
+    // --------------------------------------------
+    // REUSABLE TABLE GENERATOR
+    // --------------------------------------------
+
+    function renderTable(tableId, rows, sectionIndex) {
+
+        const tbody = document.querySelector(
+            `#${tableId} tbody`
+        );
+
+        tbody.textContent = "";
+
+        rows.forEach((row, index) => {
+
+            const tr = document.createElement("tr");
+
+            // Standard content columns
+
+            row.forEach(value => {
+
+                const td = document.createElement("td");
+
+                td.textContent = value;
+
+                tr.appendChild(td);
+
+            });
+
+
+            // Checkbox column
+
+            const checkCell = document.createElement("td");
+
+            checkCell.className = "check";
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+
+            const checkKey =
+                `${sectionIndex}-${index}-check`;
+
+            checkbox.checked =
+                state[checkKey] === true;
+
+            checkbox.setAttribute(
+                "aria-label",
+                `Verify ${row[0]}`
+            );
+
+            checkbox.addEventListener("change", () => {
+
+                saveField(checkKey, checkbox.checked);
+
+            });
+
+            checkCell.appendChild(checkbox);
+
+            tr.appendChild(checkCell);
+
+
+            // Editable remarks column
+
+            const remarksCell = document.createElement("td");
+
+            const textarea = document.createElement("textarea");
+
+            const remarksKey =
+                `${sectionIndex}-${index}-note`;
+
+            textarea.placeholder = "Add remarks";
+
+            textarea.value =
+                typeof state[remarksKey] === "string"
+                    ? state[remarksKey]
+                    : "";
+
+            textarea.setAttribute(
+                "aria-label",
+                `Review remarks for ${row[0]}`
+            );
+
+            textarea.addEventListener("input", () => {
+
+                saveField(remarksKey, textarea.value);
+
+            });
+
+            remarksCell.appendChild(textarea);
+
+            tr.appendChild(remarksCell);
+
+
+            // Add completed row to table
+
+            tbody.appendChild(tr);
+
+        });
+
+    }
+
+
+    // --------------------------------------------
+    // INITIALIZE TABLES
+    // --------------------------------------------
+
+    renderTable(
+        "capabilityTable",
+        capabilities,
+        0
+    );
+
+    renderTable(
+        "automationTable",
+        automation,
+        1
+    );
+
+    renderTable(
+        "additionalTable",
+        additionalCapabilities,
+        2
+    );
+
+</script>
+
+</body>
+</html>
