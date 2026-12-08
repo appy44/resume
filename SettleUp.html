@@ -4,6 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SettleUp</title>
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){
+  const key='SettleUp_theme_v1';
+  const media=window.matchMedia('(prefers-color-scheme: dark)');
+  let mode='system';
+  try { const saved=localStorage.getItem(key); if(['system','light','dark'].includes(saved)) mode=saved; } catch(e) {}
+  function apply(){
+    const dark=mode==='dark'||(mode==='system'&&media.matches);
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    const button=document.getElementById('themeToggle');
+    if(button){button.textContent=mode==='system'?'◐ Auto':mode==='dark'?'☾ Dark':'☀ Light';button.title='Theme: '+mode+' — click to change';button.setAttribute('aria-label','Theme: '+mode+'. Click to switch theme');}
+  }
+  // Each setting is reachable in a predictable three-state cycle.
+  function next(){mode=mode==='system'?'light':mode==='light'?'dark':'system';try{localStorage.setItem(key,mode)}catch(e){}apply();}
+  apply();
+  if(media.addEventListener)media.addEventListener('change',apply);else if(media.addListener)media.addListener(apply);
+  document.addEventListener('DOMContentLoaded',function(){apply();document.getElementById('themeToggle').addEventListener('click',next);});
+})();
+</script>
 <style>
 :root{
   --bg:#f5f7fb;--card:#fff;--line:#e5e7eb;--text:#172033;--muted:#667085;
@@ -35,6 +55,22 @@ dialog{border:0;border-radius:20px;padding:0;width:min(680px,calc(100% - 18px));
 hr.sep{border:0;border-top:1px solid #eef2f6;margin:14px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.linkbox{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #d5dae3;background:#fff}
 .banner{padding:9px 11px;border-radius:12px;background:#ecfdf3;color:#027a48;font-weight:800;font-size:13px;display:inline-block}.empty{padding:16px;border:1px dashed #d8dee8;border-radius:14px;color:var(--muted);text-align:center;background:#fafbfc}
 .footer-note{font-size:12px;color:var(--muted)}
+
+/* Theme tokens and overrides; exported PNG retains its original light palette. */
+:root{color-scheme:light;--surface:#fafbfc;--control:#fff;--controlBorder:#d5dae3;--soft:#f3f4f6;--secondaryText:#334155;--detailText:#344054;--neutralText:#475467;--divider:#eef2f6;--successBg:#ecfdf3;--successText:#027a48;--warningBg:#fff7ed;--warningText:#b54708;--buttonText:#fff;--selectedBorder:#9db3ff}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10151e;--card:#19212e;--line:#354153;--text:#e8edf5;--muted:#aab6c8;--primary:#99b1ff;--primarySoft:#293c68;--red:#fecaca;--redBg:#482329;--green:#bbf7d0;--greenBg:#173b30;--chip:#263243;--surface:#202a39;--control:#141c28;--controlBorder:#46546a;--soft:#263243;--secondaryText:#d9e2ef;--detailText:#dce5f3;--neutralText:#c2cfdf;--divider:#354153;--successBg:#173b30;--successText:#bbf7d0;--warningBg:#493219;--warningText:#fed7aa;--buttonText:#111d39;--selectedBorder:#829df4}
+.btn{color:var(--buttonText)}.btn.secondary{background:var(--chip);color:var(--secondaryText)}.btn.ghost{color:var(--secondaryText)}.btn.danger{background:var(--redBg);color:var(--red)}
+.field input,.field select,.field textarea,.linkbox,.participant input[type=number],#newMemberInput{background:var(--control);color:var(--text);border-color:var(--controlBorder)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.chip.neutral,.pill.neutral{background:var(--soft);color:var(--neutralText)}.kpi,.summary-item,.empty,.participant label{background:var(--surface)}
+.kv,section details,.expense,hr.sep{border-color:var(--divider)}details summary{color:var(--detailText)}
+.activity-group summary,.activity-body,.trip-item,dialog,.modal-head{background:var(--card);color:var(--text)}
+.tag{background:var(--soft)}.tag button{color:var(--red)}.participant label,.empty{border-color:var(--controlBorder)}
+.participant input[type=checkbox]:checked+label{background:var(--primarySoft);color:var(--primary);border-color:var(--selectedBorder)}
+.banner{background:var(--successBg);color:var(--successText)}.banner.warning{background:var(--warningBg);color:var(--warningText)}
+#summaryPreview{border-color:var(--line)!important}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.participant input:focus-visible+label{outline:2px solid var(--primary);outline-offset:3px}
+#themeToggle{min-height:40px;white-space:nowrap}.topbar{flex-wrap:wrap}.topbar>.actions{justify-content:flex-end}
+
 </style>
 </head>
 <body>
@@ -45,6 +81,7 @@ hr.sep{border:0;border-top:1px solid #eef2f6;margin:14px 0}.actions{display:flex
       <div class="sub" id="storageStatus">Saved on this browser</div>
     </div>
     <div class="actions">
+      <button type="button" class="btn secondary small" id="themeToggle" aria-label="Change theme">◐ Auto</button>
       <button class="btn secondary" id="myTripsBtn">My trips</button>
       <button class="btn secondary" id="newTripBtn">New trip</button>
     </div>
@@ -246,7 +283,7 @@ function showView(name){ $('setupView').classList.toggle('hidden',name!=='setup'
 function renderLibrary(){ const list=$('tripList'); list.innerHTML=''; if(!store.trips.length){ list.innerHTML='<div class="empty">No trips yet. Create your first trip.</div>'; return; } for(const trip of store.trips){ const calc=calculate(trip); const div=document.createElement('div'); div.className='trip-item'; div.innerHTML=`<div class="trip-meta"><strong>${escapeHtml(trip.name)}</strong><div class="sub">${escapeHtml(trip.destination||'No destination')} · ${trip.members.length} members · ${trip.expenses.length} expenses</div><div class="sub">${money(calc.total)}</div></div><div class="trip-actions"><button class="btn secondary small" data-open="${trip.id}">Open</button><button class="btn ghost small" data-dup="${trip.id}">Duplicate</button><button class="btn danger small" data-del="${trip.id}">Delete</button></div>`; list.appendChild(div); }
 }
 
-function renderWorkspace(){ const trip=getTrip(); if(!trip){showView('library'); renderLibrary(); return;} const calc=calculate(trip); const commonShare=trip.members.length? Math.floor((calc.scopes.common.total)/trip.members.length):0; $('tripTitle').textContent=trip.name||'Trip'; $('tripMeta').textContent=`${trip.destination||'Destination not set'} · ${trip.members.length} members · ${trip.expenses.length} expenses`; $('destinationLabel').textContent=trip.destination||'Destination'; $('totalExpense').textContent=money(calc.total); $('topExpenseInfo').textContent=`${trip.members.length} members · ${money(commonShare)} common share per person`; $('tallyBadge').textContent=calc.diff===0?'TALLY BALANCED':'CHECK TALLY'; $('tallyBadge').style.background=calc.diff===0?'#ecfdf3':'#fff7ed'; $('tallyBadge').style.color=calc.diff===0?'#027a48':'#b54708';
+function renderWorkspace(){ const trip=getTrip(); if(!trip){showView('library'); renderLibrary(); return;} const calc=calculate(trip); const commonShare=trip.members.length? Math.floor((calc.scopes.common.total)/trip.members.length):0; $('tripTitle').textContent=trip.name||'Trip'; $('tripMeta').textContent=`${trip.destination||'Destination not set'} · ${trip.members.length} members · ${trip.expenses.length} expenses`; $('destinationLabel').textContent=trip.destination||'Destination'; $('totalExpense').textContent=money(calc.total); $('topExpenseInfo').textContent=`${trip.members.length} members · ${money(commonShare)} common share per person`; $('tallyBadge').textContent=calc.diff===0?'TALLY BALANCED':'CHECK TALLY'; $('tallyBadge').classList.toggle('warning',calc.diff!==0);
 
  const balanceChips=$('balanceChips'); balanceChips.innerHTML=''; if(!calc.balances.length) balanceChips.innerHTML='<div class="empty">Add members to begin.</div>'; for(const b of calc.balances){ const c=document.createElement('div'); c.className='chip '+(b.net>0?'gain':b.net<0?'owe':'neutral'); c.innerHTML=`<span class="name">${escapeHtml(b.name)}</span>${b.net?`<span class="amt">${b.net>0?'+ ':'− '}${money(Math.abs(b.net))}</span>`:''}`; balanceChips.appendChild(c)}
  const settlement=$('settlementChips'); settlement.innerHTML=''; if(!calc.transfers.length) settlement.innerHTML='<div class="empty">No settlements yet.</div>'; for(const t of calc.transfers){ const c=document.createElement('div'); c.className='chip owe'; c.innerHTML=`<span>${escapeHtml(t.from)} → ${escapeHtml(t.to)}</span><span class="amt">${money(t.paise)}</span>`; settlement.appendChild(c)}
