@@ -1,0 +1,311 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SettleUp</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><meta name="theme-color" content="#096E61"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SettleUp"><link rel="icon" href="./icons/icon-192.png"><style>[data-mode="light"] {
+  --primary: #087F70;
+  --on-primary: #FFFFFF;
+  --app-bg: #F5F7F8;
+  --ink: #162723;
+  --muted: #51635F;
+  --soft-surface: #DDEEE9;
+  --surface-card: #FFFFFF;
+  --hero: #096E61;
+  --hero-ink: #FFFFFF;
+  --hero-muted: #D1EFE8;
+  --positive: #166B43;
+  --negative: #B42318;
+  --line: #DCE6E3;
+}
+[data-mode="light"][data-palette="rose"] {
+  --primary: #A52660;
+  --on-primary: #FFFFFF;
+  --hero: #86234F;
+  --hero-muted: #FCE0EB;
+  --soft-surface: #F9DFEB;
+  --on-soft: #751943;
+  --line: #E4C8D5;
+  --app-bg: #FFF7FA;
+}
+[data-mode="light"][data-palette="ocean"] {
+  --primary: #215DAA;
+  --on-primary: #FFFFFF;
+  --hero: #194781;
+  --hero-muted: #DCEAFF;
+  --soft-surface: #DCEAFF;
+  --on-soft: #153F78;
+  --line: #C9D9EE;
+  --app-bg: #F5F9FF;
+}
+[data-mode="light"][data-palette="lavender"] {
+  --primary: #7146A4;
+  --on-primary: #FFFFFF;
+  --hero: #54327F;
+  --hero-muted: #EEE1FF;
+  --soft-surface: #EEE2FA;
+  --on-soft: #4F287E;
+  --line: #DED1E9;
+  --app-bg: #FBF7FF;
+}
+[data-mode="light"][data-palette="forest"] {
+  --primary: #30653C;
+  --on-primary: #FFFFFF;
+  --hero: #254D32;
+  --hero-muted: #DAF0DE;
+  --soft-surface: #DDEEDF;
+  --on-soft: #214A2B;
+  --line: #CBDDCD;
+  --app-bg: #F6FAF5;
+}
+[data-mode="light"][data-palette="amber"] {
+  --primary: #855200;
+  --on-primary: #FFFFFF;
+  --hero: #6C4209;
+  --hero-muted: #FFE8C6;
+  --soft-surface: #FFE8C6;
+  --on-soft: #654000;
+  --line: #E4D4B9;
+  --app-bg: #FFF9F0;
+}
+
+[data-mode="dark"] {
+  --primary: #80D9C8;
+  --on-primary: #102D28;
+  --app-bg: #101517;
+  --ink: #E1EDEA;
+  --muted: #A8BCB7;
+  --soft-surface: #223B35;
+  --surface-card: #1C2427;
+  --hero: #184B42;
+  --hero-ink: #FFFFFF;
+  --hero-muted: #D1EFE8;
+  --positive: #83DDB2;
+  --negative: #FFB4AB;
+  --line: #364441;
+}
+[data-mode="dark"][data-palette="rose"] {
+  --primary: #FFAFD0;
+  --on-primary: #52102E;
+  --hero: #57213D;
+  --hero-muted: #FBD8E8;
+  --soft-surface: #47233A;
+  --on-soft: #FFD9E8;
+  --line: #6B4A5D;
+  --app-bg: #1C141A;
+}
+[data-mode="dark"][data-palette="ocean"] {
+  --primary: #A8C7FF;
+  --on-primary: #102D59;
+  --hero: #203D69;
+  --hero-muted: #DCEAFF;
+  --soft-surface: #253C5D;
+  --on-soft: #DCEAFF;
+  --line: #435A7B;
+  --app-bg: #121821;
+}
+[data-mode="dark"][data-palette="lavender"] {
+  --primary: #D9B9FF;
+  --on-primary: #392052;
+  --hero: #432E65;
+  --hero-muted: #EEDFFF;
+  --soft-surface: #3B2D50;
+  --on-soft: #EEDFFF;
+  --line: #58476D;
+  --app-bg: #19151F;
+}
+[data-mode="dark"][data-palette="forest"] {
+  --primary: #A4D6A9;
+  --on-primary: #17391D;
+  --hero: #274A30;
+  --hero-muted: #DAF0DE;
+  --soft-surface: #294331;
+  --on-soft: #DAF0DE;
+  --line: #435D48;
+  --app-bg: #131B15;
+}
+[data-mode="dark"][data-palette="amber"] {
+  --primary: #FFC37A;
+  --on-primary: #462900;
+  --hero: #50371C;
+  --hero-muted: #FFE8C6;
+  --soft-surface: #45331D;
+  --on-soft: #FFE8C6;
+  --line: #6B5538;
+  --app-bg: #201910;
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--app-bg);color:var(--ink);font:15px system-ui,sans-serif}main{padding:16px;max-width:1200px;margin:auto}header,.row,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px}h2{font-size:18px}h3{font-size:15px}button,input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);background:var(--surface-card)}button{cursor:pointer}button.primary,button.active{background:var(--primary);color:var(--on-primary);border-color:transparent}button:focus-visible,input:focus-visible{outline:2px solid var(--primary)}.card,details{background:var(--surface-card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.hero{background:var(--hero);color:var(--hero-ink);padding:20px;border-radius:16px;margin:12px 0}.hero small{color:var(--hero-muted)}.big{font-size:32px;font-weight:800}.muted,small{color:var(--muted)}.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.line:last-child{border:0}.chip{padding:6px 10px;border-radius:20px;background:var(--soft-surface);display:inline-block}.pos{color:var(--positive)}.neg{color:var(--negative)}.pos.chip{background:var(--pos-bg)}.neg.chip{background:var(--neg-bg)}[data-mode=light]{--pos-bg:#dcfce7;--neg-bg:#fee2e2;color-scheme:light}[data-mode=dark]{--pos-bg:#173a2a;--neg-bg:#482727;color-scheme:dark}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}label{display:block;margin:10px 0 4px;color:var(--muted)}input:not([type=checkbox]),textarea,select{width:100%}dialog{width:min(600px,95%);max-height:92dvh;overflow:auto;background:var(--surface-card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px}dialog::backdrop{background:#0008}summary{cursor:pointer;font-weight:650}nav{overflow:auto;flex-wrap:nowrap}nav button{flex:1}progress{width:100%;accent-color:var(--primary)}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.error{color:var(--negative)}[hidden]{display:none!important}.ready *{transition:background-color .28s,color .28s,border-color .28s}@media(prefers-reduced-motion:reduce){.ready *{transition:none}}@media(max-width:450px){main{padding:10px}nav button{padding:9px 6px;font-size:13px}}
+
+.expense-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:10;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px 18px #0003;font-size:32px;line-height:1;padding:0}.expense-fab:active{transform:scale(.96)}#app:has(.expense-fab){padding-bottom:90px}
+
+.header-actions{justify-content:flex-end}.member-toolbar{justify-content:flex-end;margin:14px 0 10px}header h1{margin:10px 0}#status:empty{display:none}@media(max-width:450px){header{gap:6px}.header-actions{gap:5px}.header-actions button{font-size:13px;padding:8px}.member-toolbar{margin:12px 0 8px}}
+.home-toolbar{justify-content:flex-end;margin:14px 0 10px}.home-trip-actions{justify-content:flex-end;padding-top:12px}.home-trip-card h2{margin:0 0 6px}.home-trip-card p{margin:0 0 10px}.home-trip-card .line{padding:10px 0}.home-trip-card{margin:10px 0}@media(max-width:450px){.home-toolbar,.home-trip-actions{gap:6px}.home-toolbar button,.home-trip-actions button{padding:9px 12px}}
+</style><script>try{let p=JSON.parse(localStorage.getItem('settleup.settings.v030')||'{}');document.documentElement.dataset.mode=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.palette=p.palette||'teal'}catch(e){document.documentElement.dataset.mode='light'}</script><body><main><header><h1>SettleUp</h1><div class="row header-actions"><button id="editTripTop" hidden>Edit trip</button><button id="home">My trips</button><button id="settings">Settings</button></div></header><p id="status" role="status" aria-live="polite"></p><div id="app"></div></main><dialog id="modal"><div id="modalbody"></div><p id="error" class="error" role="alert"></p></dialog><script>
+function parseMinor(text, scale) {
+  const s = text.trim();
+  if (!/^(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(s)) throw Error('Invalid amount');
+  if (!Number.isInteger(scale) || scale < 0 || scale > 4 || (scale === 0 && s.includes('.'))) throw Error('Invalid precision');
+  const [whole, fraction = ''] = s.split('.');
+  if (fraction.length > scale) throw Error('Too many decimals');
+  const minor = BigInt(whole || '0') * 10n ** BigInt(scale) + BigInt(fraction.padEnd(scale, '0') || '0');
+  if (minor <= 0n || minor > 100000000000n) throw Error('Amount outside allowed range');
+  return Number(minor);
+}
+const FUND = '__fund__';
+const amountOf = (trip, record) => record[(trip.currency || 'INR') === 'INR' ? 'amountPaise' : 'amountMinor'];
+function split(amount, weights) {
+  // Call after validating nonempty, unique participant IDs and positive weights.
+  const total = weights.reduce((s, w) => s + BigInt(w.weight), 0n);
+  const rows = weights.map((w, i) => {
+    const product = BigInt(amount) * BigInt(w.weight);
+    return { member: w.member, i, share: product / total, rem: product % total };
+  });
+  let left = BigInt(amount) - rows.reduce((s, r) => s + r.share, 0n);
+  const ranked = [...rows].sort((a, b) => a.rem === b.rem ? a.i - b.i : a.rem > b.rem ? -1 : 1);
+  for (let i = 0; left > 0n; i++, left--) ranked[i].share++;
+  return new Map(rows.map(r => [r.member, Number(r.share)]));
+}
+function balances(t) {
+  // Validate all domain invariants first, including fund policy and references.
+  const b = new Map(t.members.map(m => [m.id, 0]));
+  if (t.pooled) b.set(FUND, 0);
+  const add = (id, v) => {
+    if (!b.has(id)) throw Error('Unknown member');
+    const n = b.get(id) + v;
+    if (!Number.isSafeInteger(n)) throw Error('Unsafe balance');
+    b.set(id, n);
+  };
+  for (const d of t.deposits) { const a = amountOf(t,d); add(d.member,a); add(FUND,-a); }
+  for (const e of t.expenses) {
+    const a = amountOf(t,e); add(e.payer,a);
+    for (const [id, share] of split(a,e.weights)) add(id,-share);
+  }
+  for (const p of t.payments || []) if (!p.reversed) {
+    const a = amountOf(t,p); add(p.from,a); add(p.to,-a);
+  }
+  return b;
+}
+function fundRemaining(t) {
+  if (!t.pooled) return 0;
+  return -balances(t).get(FUND); // valid trips: exactly deposits minus spend, adjusted for payments
+}
+function suggestTransfers(t) {
+  const b = balances(t), out = [];
+  if (t.strictFund) {
+    for (const m of t.members) if (b.get(m.id)<0) out.push({from:m.id,to:FUND,amount:-b.get(m.id)});
+    for (const m of t.members) if (b.get(m.id)>0) out.push({from:FUND,to:m.id,amount:b.get(m.id)});
+    return out;
+  }
+  while (true) {
+    let debtor, creditor, low=0, high=0;
+    for (const [id,v] of b) {
+      if (v<low) {low=v; debtor=id;}
+      if (v>high) {high=v; creditor=id;}
+    }
+    if (!debtor || !creditor) break;
+    const amount=Math.min(-low,high);
+    out.push({from:debtor,to:creditor,amount});
+    b.set(debtor,low+amount); b.set(creditor,high-amount);
+  }
+  return out;
+}
+
+const MAX_FILE = 2 * 1024 * 1024;
+const utf8 = new TextEncoder();
+const magic = utf8.encode('SUTRIP');
+function checkPassword(password) {
+  if (!/^[A-Za-z0-9]{8}$/.test(password)) throw Error('Use exactly 8 letters or digits');
+}
+async function passwordKey(password,salt,usage) {
+  checkPassword(password);
+  const material = await crypto.subtle.importKey('raw',utf8.encode(password),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},material,{name:'AES-GCM',length:256},false,[usage]);
+}
+async function encryptTrip(exportObject,password) {
+  // Validate exportObject with the contract before calling this function.
+  const data=utf8.encode(JSON.stringify(exportObject));
+  if (data.length>MAX_FILE-51-16) throw Error('Trip too large');
+  const h=new Uint8Array(51); h.set(magic); h[6]=2;
+  const id=crypto.randomUUID();
+  h.set(Uint8Array.from(id.replaceAll('-','').match(/../g),x=>parseInt(x,16)),7);
+  h.set(crypto.getRandomValues(new Uint8Array(16)),23);
+  h.set(crypto.getRandomValues(new Uint8Array(12)),39);
+  const key=await passwordKey(password,h.slice(23,39),'encrypt');
+  const enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:h.slice(39,51),additionalData:h,tagLength:128},key,data));
+  const bytes=new Uint8Array(h.length+enc.length);bytes.set(h);bytes.set(enc,h.length);
+  return {filename:`trip-${id}.sp`,bytes};
+}
+async function decryptTrip(bytes,code) {
+  if (bytes.length<51 || bytes.length>MAX_FILE || !magic.every((x,i)=>bytes[i]===x)) throw Error('Invalid trip file');
+  const v=bytes[6]; const n=v===2?51:v===1?35:0;
+  if (!n || bytes.length<n+16) throw Error('Unsupported or incomplete file');
+  const h=bytes.slice(0,n); let key;
+  if (v===2) key=await passwordKey(code,h.slice(23,39),'decrypt');
+  else {
+    const hex=code.replace(/\s+/g,'');
+    if (!/^[0-9a-fA-F]{64}$/.test(hex)) throw Error('Enter original 64-character key');
+    key=await crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),x=>parseInt(x,16)),{name:'AES-GCM'},false,['decrypt']);
+  }
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:h.slice(n-12),additionalData:h,tagLength:128},key,bytes.slice(n));
+  // MUST validate schema and domain fields after parsing, before merging.
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(plain));
+}
+
+const $=id=>document.getElementById(id), app=$('app'), modal=$('modal');
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const add=(parent,...children)=>{parent.append(...children);return parent};
+const btn=(text,fn,cls)=>{let b=el('button',text,cls);b.type='button';b.onclick=()=>Promise.resolve().then(fn).catch(err=>{(modal.open?$('error'):$('status')).textContent=err.message||String(err)});return b};
+const row=(...children)=>add(el('div',undefined,'row'),...children), line=(a,b)=>add(el('div',undefined,'line'),el('span',a,'grow'),typeof b==='string'?el('strong',b):b);
+const card=(title,...children)=>add(el('section',undefined,'card'),el('h2',title),...children);
+const copy=x=>JSON.parse(JSON.stringify(x));const uid=()=>crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map((v,i,a)=>{if(i===6)v=(v&15)|64;if(i===8)v=(v&63)|128;return ([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')}).join('');
+const now=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const codes=['INR','USD','EUR','GBP','AED','JPY','KWD','AUD','CAD','CHF','CNY','SGD','HKD','THB','MYR','IDR','NZD','SAR','QAR','OMR','BHD','KRW','VND','PHP','NPR','LKR','BDT','PKR','ZAR','BRL','MXN','SEK','NOK','DKK','PLN','TRY','ILS','EGP','TWD','CZK','HUF','RUB','ISK'];
+const aliases={INR:'India IN Rupee',USD:'USA United States US American dollar',EUR:'Germany DE France FR Italy IT Spain ES Portugal Netherlands Europe Ireland Austria Belgium Finland Greece Croatia',GBP:'UK United Kingdom GB Britain England pound',AED:'UAE United Arab Emirates AE Dubai Abu Dhabi',JPY:'Japan JP',KWD:'Kuwait KW',AUD:'Australia AU',CAD:'Canada CA',CHF:'Switzerland CH',CNY:'China CN',SGD:'Singapore SG',HKD:'Hong Kong HK',THB:'Thailand TH',MYR:'Malaysia MY',IDR:'Indonesia ID',NZD:'New Zealand NZ',SAR:'Saudi Arabia SA',QAR:'Qatar QA',OMR:'Oman OM',BHD:'Bahrain BH',KRW:'South Korea KR',VND:'Vietnam VN',PHP:'Philippines PH',NPR:'Nepal NP',LKR:'Sri Lanka LK',BDT:'Bangladesh BD',PKR:'Pakistan PK',ZAR:'South Africa ZA',BRL:'Brazil BR',MXN:'Mexico MX',SEK:'Sweden SE',NOK:'Norway NO',DKK:'Denmark DK',PLN:'Poland PL',TRY:'Turkey TR',ILS:'Israel IL',EGP:'Egypt EG',TWD:'Taiwan TW',CZK:'Czechia CZ',HUF:'Hungary HU',RUB:'Russia RU',ISK:'Iceland IS'};
+try{for(const c of Intl.supportedValuesOf('currency'))if(!codes.includes(c))codes.push(c)}catch(e){}
+const scale=c=>new Intl.NumberFormat('en',{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits;
+const currencyName=c=>{try{return new Intl.DisplayNames(['en'],{type:'currency'}).of(c)}catch(e){return c}};
+const fmt=(t,n)=>{const c=t.currency||'INR',s=scale(c);return (c==='INR'?'₹':c+' ')+(n/10**s).toLocaleString(c==='INR'?'en-IN':'en',{minimumFractionDigits:s,maximumFractionDigits:s})};
+const major=(t,r)=>(amountOf(t,r)/10**t.currencyScale).toFixed(t.currencyScale);const amt=(t,n)=>({[t.currency==='INR'?'amountPaise':'amountMinor']:n});
+let prefs={theme:'system',palette:'teal',currency:'INR'};try{Object.assign(prefs,JSON.parse(localStorage.getItem('settleup.settings.v030')||'{}'))}catch(e){};if(!codes.includes(prefs.currency))prefs.currency='INR';prefs.theme='system';
+const mq=matchMedia('(prefers-color-scheme: dark)');function appearance(){document.documentElement.dataset.mode=prefs.theme==='dark'||(prefs.theme==='system'&&mq.matches)?'dark':'light';document.documentElement.dataset.palette=prefs.palette}function savePrefs(){try{localStorage.setItem('settleup.settings.v030',JSON.stringify(prefs))}catch(e){}appearance()};appearance();if(mq.addEventListener)mq.addEventListener('change',()=>{if(prefs.theme==='system')appearance()});else mq.addListener(appearance);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+let db, store={revision:0,trips:[]}, current=null, tab='Overview', blocked=false;
+function req(r){return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function init(){db=await new Promise((resolve,reject)=>{let r=indexedDB.open('SettleUp-web-v030',1);r.onupgradeneeded=()=>r.result.createObjectStore('ledger');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});let existing=await req(db.transaction('ledger').objectStore('ledger').get('root'));if(existing){if(!Array.isArray(existing.trips)||!Number.isInteger(existing.revision))throw Error('Unreadable storage');existing.trips.forEach(validate);store=existing}else{let legacy=localStorage.getItem('SettleUp_minimal_v1');if(legacy){let old=JSON.parse(legacy);let trips=old.trips.map(migrate);trips.forEach(validate);await commit(trips)}}render()}
+async function commit(trips){if(blocked||!db)throw Error('Storage unavailable. No changes saved.');trips.forEach(validate);let next={revision:store.revision+1,trips};await new Promise((resolve,reject)=>{let tx=db.transaction('ledger','readwrite'),os=tx.objectStore('ledger'),r=os.get('root');r.onsuccess=()=>{if((r.result?.revision||0)!==store.revision){tx.abort();return}os.put(next,'root')};tx.oncomplete=resolve;tx.onabort=()=>reject(Error('Save failed or data changed in another tab. Reload before editing.'));tx.onerror=()=>reject(tx.error)});store=next}
+const trip=()=>store.trips.find(t=>t.id===current);async function put(t){let a=copy(store.trips),i=a.findIndex(x=>x.id===t.id);if(i<0)a.push(t);else a[i]=t;await commit(a);current=t.id;render()}
+function migrate(t){let ms=t.members.map(n=>({id:uid(),name:n})),id=n=>ms.find(m=>m.name===n)?.id;return {id:uid(),name:t.name||'Trip',destination:t.destination||'',currency:'INR',currencyScale:2,pooled:false,strictFund:false,fundManagerId:'',members:ms,expenses:t.expenses.map(e=>({id:uid(),group:e.category||'General',title:e.details||'Expense',date:now(),payer:id(e.payer),amountPaise:e.paise,custom:e.splitMethod==='percent',personal:false,weights:e.splitMethod==='percent'?e.weights.filter(w=>w.units>0).map(w=>({member:id(w.name),weight:w.units})): (e.shares||t.members.map(name=>({name}))).map(w=>({member:id(w.name),weight:1}))})),deposits:[],payments:[]}}
+const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);const text=(s,empty=false)=>typeof s==='string'&&s.length<=2048&&(empty||s.trim());
+function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(s))return false;let [y,m,d,h,i]=s.match(/\d+/g).map(Number),x=new Date(0);x.setUTCFullYear(y,m-1,d);x.setUTCHours(h,i,0,0);return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d&&x.getUTCHours()===h&&x.getUTCMinutes()===i}
+function validate(t){const fail=s=>{throw Error(s)};if(!uuid(t.id)||!text(t.name)||!text(t.destination,true)||!codes.includes(t.currency)||t.currencyScale!==scale(t.currency)||typeof t.pooled!=='boolean'||typeof t.strictFund!=='boolean')fail('Invalid trip details or currency');if(!Array.isArray(t.members)||t.members.length<1||t.members.length>200)fail('Invalid member count');let ids=new Set(),names=new Set();for(const m of t.members){if(!uuid(m.id)||!text(m.name)||ids.has(m.id)||names.has(m.name.trim().toLowerCase()))fail('Invalid or duplicate member');ids.add(m.id);names.add(m.name.trim().toLowerCase())}if(t.fundManagerId&&!ids.has(t.fundManagerId))fail('Invalid fund manager');if(t.strictFund&&(!t.pooled||!t.fundManagerId))fail('Strict fund requires a manager');if(!t.pooled&&t.fundManagerId)fail('Individual trip cannot have a fund manager');let endpoints=new Set(ids);if(t.pooled)endpoints.add(FUND);if(![t.expenses,t.deposits,t.payments].every(Array.isArray)||t.expenses.length+t.deposits.length+t.payments.length>2000)fail('Invalid record count');let records=new Set();for(const r of [...t.expenses,...t.deposits,...t.payments]){if(!uuid(r.id)||records.has(r.id)||!validDate(r.date)||!Number.isSafeInteger(amountOf(t,r))||amountOf(t,r)<=0||amountOf(t,r)>100000000000)fail('Invalid financial record');records.add(r.id)}for(const e of t.expenses){if(!text(e.group)||!text(e.title)||!endpoints.has(e.payer)||typeof e.personal!=='boolean'||typeof e.custom!=='boolean'||!Array.isArray(e.weights)||!e.weights.length)fail('Invalid expense');let seen=new Set();for(const w of e.weights){if(!ids.has(w.member)||seen.has(w.member)||!Number.isInteger(w.weight)||w.weight<1||w.weight>10000||(!e.custom&&w.weight!==1))fail('Invalid participant weight');seen.add(w.member)}if(e.custom&&e.weights.reduce((s,w)=>s+w.weight,0)!==10000)fail('Percentages must total 100%');if(e.personal&&(e.payer===FUND||e.custom||e.weights.length!==1||e.weights[0].member!==e.payer))fail('Personal expense belongs to payer');if(t.strictFund&&(e.personal||e.payer!==FUND))fail('Strict fund requires fund-paid group expenses')}for(const d of t.deposits)if(!t.pooled||!ids.has(d.member))fail('Invalid deposit');for(const p of t.payments)if(!endpoints.has(p.from)||!endpoints.has(p.to)||p.from===p.to||typeof p.reversed!=='boolean')fail('Invalid payment');if(fundRemaining(t)<0)fail('Insufficient fund balance');return t}
+function normalizeExport(o){if(!o||![1,2,3,4].includes(o.schemaVersion)||!o.trip)throw Error('Unsupported export schema');let t=copy(o.trip);t.currency=t.currency||'INR';t.currencyScale=t.currencyScale??2;t.strictFund=t.strictFund??false;t.fundManagerId=t.fundManagerId??'';t.payments=t.payments??[];if(o.schemaVersion<4&&t.currency!=='INR'||o.schemaVersion===4&&!o.trip.currency)throw Error('Invalid schema currency');for(const e of t.expenses){e.custom=e.custom??false;e.personal=e.personal??false}for(const p of t.payments)p.reversed=p.reversed??false;return validate(t)}
+const exportObj=t=>({schemaVersion:t.currency!=='INR'?4:t.payments.length?3:t.strictFund||t.fundManagerId?2:1,trip:t});
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),name=(t,id)=>id===FUND?'Fund'+(t.fundManagerId?' · '+(t.members.find(m=>m.id===t.fundManagerId)?.name||''):''):t.members.find(m=>m.id===id)?.name||'Unknown';
+function metrics(t){let total=sum(t.expenses,e=>amountOf(t,e)),personal=sum(t.expenses.filter(e=>e.personal),e=>amountOf(t,e));return {total,personal,group:total-personal,deposit:sum(t.deposits,d=>amountOf(t,d)),spent:sum(t.expenses.filter(e=>e.payer===FUND),e=>amountOf(t,e)),fund:fundRemaining(t),b:balances(t),transfers:suggestTransfers(t)}}
+function field(parent,label,value='',type='text'){let i=el(type==='textarea'?'textarea':'input');if(type!=='textarea')i.type=type;i.value=value;let l=el('label',label);l.append(i);parent.append(l);return i}
+function select(parent,label,options,value){let s=el('select');for(const [v,n] of options){let o=el('option',n);o.value=v;s.append(o)}s.value=value;let l=el('label',label);l.append(s);parent.append(l);return s}
+function currencyPicker(parent,value){let q=field(parent,'Search currency or country'),s=select(parent,'Currency',[],value);let chosen=value;function refresh(){let k=q.value.trim().toLowerCase();let matches=codes.filter(c=>(c+' '+currencyName(c)+' '+(aliases[c]||'')).toLowerCase().includes(k));if(!k)matches=[chosen,...matches.filter(c=>c!==chosen)];s.replaceChildren();for(let c of matches){let o=el('option',c+' · '+currencyName(c));o.value=c;s.append(o)}if(matches.includes(chosen))s.value=chosen;else if(matches.length)chosen=s.value;else{let o=el('option','No matching currency');o.value='';s.append(o)}}q.oninput=refresh;s.onchange=()=>chosen=s.value;refresh();return ()=>s.value}
+function open(title,build){$('error').textContent='';let b=$('modalbody');b.replaceChildren(row(el('h2',title,'grow'),btn('Close',()=>modal.close())));build(b);if(!modal.open)modal.showModal()}
+const check=(p,label,on=false)=>{let i=el('input');i.type='checkbox';i.checked=on;p.append(add(el('label'),i,document.createTextNode(' '+label)));return i};
+function wizard(){let draft={id:uid(),name:'',destination:'',currency:'INR',currencyScale:2,pooled:false,strictFund:false,fundManagerId:'',members:[],expenses:[],deposits:[],payments:[]},step=0,memberText='';function screen(){open('New trip · '+(step+1)+' / 4',p=>{let capture=()=>{};if(step===0){let n=field(p,'Trip name',draft.name),d=field(p,'Destination',draft.destination);capture=()=>{draft.name=n.value.trim();draft.destination=d.value.trim();if(!draft.name)throw Error('Trip name required')}}else if(step===1){let s=select(p,'Funding mode',[['individual','Individual payments'],['flexible','Flexible common fund'],['strict','Strict common fund']],draft.strictFund?'strict':draft.pooled?'flexible':'individual');capture=()=>{draft.pooled=s.value!=='individual';draft.strictFund=s.value==='strict'}}else if(step===2){let m=field(p,'Members (one per line or comma)',memberText,'textarea');capture=()=>{memberText=m.value;let names=m.value.split(/[\n,]/).map(x=>x.trim()).filter(Boolean);if(!names.length||new Set(names.map(x=>x.toLowerCase())).size!==names.length||names.length>200)throw Error('Enter 1–200 unique names');draft.members=names.map(n=>({id:draft.members.find(m=>m.name===n)?.id||uid(),name:n}))}}else{p.append(el('p',draft.name+' · '+draft.destination),el('p',draft.members.map(m=>m.name).join(', ')));if(draft.pooled){let s=select(p,'Fund manager',draft.members.map(m=>[m.id,m.name]),draft.fundManagerId||draft.members[0].id);capture=()=>draft.fundManagerId=s.value}else capture=()=>draft.fundManagerId=''}p.append(row(...(step?[btn('Back',()=>{try{capture()}catch(e){}step--;screen()})]:[]),btn(step===3?'Create trip':'Next',async()=>{capture();if(step<3){step++;screen()}else{validate(draft);await put(draft);tab='Overview';modal.close();render()}},'primary')))} )}screen()}
+function settings(){open('Settings',p=>{let th=select(p,'Appearance',[['system','System'],['light','Light'],['dark','Dark']],prefs.theme),pa=select(p,'Palette',[['teal','Classic Teal'],['rose','Rose Pink'],['ocean','Ocean Blue'],['lavender','Lavender'],['forest','Forest Green'],['amber','Amber & Cocoa']],prefs.palette);th.onchange=()=>{prefs.theme=th.value;savePrefs()};pa.onchange=()=>{prefs.palette=pa.value;savePrefs()};p.append(btn('Save preferences',()=>{savePrefs();modal.close()}))})}
+function editTrip(t){open('Edit trip',p=>{let n=field(p,'Name',t.name),d=field(p,'Destination',t.destination),m=select(p,'Funding mode',[['individual','Individual'],['flexible','Flexible fund'],['strict','Strict fund']],t.strictFund?'strict':t.pooled?'flexible':'individual'),mgr=select(p,'Fund manager',t.members.map(m=>[m.id,m.name]),t.fundManagerId||t.members[0].id);p.append(btn('Save',async()=>{let x=copy(t);x.name=n.value.trim();x.destination=d.value.trim();x.pooled=m.value!=='individual';x.strictFund=m.value==='strict';x.fundManagerId=x.pooled?mgr.value:'';await put(x);modal.close()},'primary'))})}
+function expenseEditor(t,old){open(old?'Edit expense':'Add expense',p=>{let a=field(p,'Amount',old?major(t,old):'');a.inputMode='decimal';let title=field(p,'Description',old?.title||''),category=field(p,'Category',old?.group||'General'),date=field(p,'Date and time',(old?.date||now()).replace(' ','T'),'datetime-local'),type=select(p,'Type',t.strictFund?[['group','Group']]:[['group','Group'],['personal','Personal']],old?.personal?'personal':'group'),payer=select(p,'Paid by',[],''),parts=el('div'),custom=check(parts,'Custom percentages',old?.custom||false),chips=el('div'),entries=[];parts.append(chips);p.append(parts);let prior=old?.payer|| (t.strictFund?FUND:t.members[0].id);function payerOptions(){let v=payer.value||prior;let opts=t.strictFund?[[FUND,name(t,FUND)]]:[...(t.pooled&&type.value==='group'?[[FUND,name(t,FUND)]]:[]),...t.members.map(m=>[m.id,m.name])];payer.replaceChildren();for(let [id,n] of opts){let o=el('option',n);o.value=id;payer.append(o)}if(opts.some(x=>x[0]===v))payer.value=v}payerOptions();for(let m of t.members){let wrap=el('div',undefined,'line'),w=old?.weights.find(w=>w.member===m.id),on=check(wrap,m.name,old?!!w:true),v=el('input');v.inputMode='decimal';v.value=w&&old.custom?(w.weight/100).toFixed(2):'';v.style.width='100px';wrap.append(v);chips.append(wrap);entries.push({m,on,v});on.onchange=refresh}function refresh(){parts.hidden=type.value==='personal';for(let e of entries)e.v.hidden=!custom.checked||!e.on.checked}custom.onchange=refresh;type.onchange=()=>{if(type.value==='group'){entries.forEach(e=>e.on.checked=true);custom.checked=false}payerOptions();refresh()};parts.prepend(btn('Select all',()=>{entries.forEach(e=>e.on.checked=true);refresh()}));refresh();let save=btn(old?'Save changes':'Add expense',async()=>{let x=copy(trip()),personal=type.value==='personal',weights=personal?[{member:payer.value,weight:1}]:entries.filter(e=>e.on.checked).map(e=>({member:e.m.id,weight:custom.checked?parseMinor(e.v.value,2):1}));let r={id:old?.id||uid(),title:title.value.trim(),group:category.value.trim(),date:date.value.replace('T',' '),payer:payer.value,personal,custom:!personal&&custom.checked,weights,...amt(x,parseMinor(a.value,x.currencyScale))};if(old)x.expenses[x.expenses.findIndex(e=>e.id===old.id)]=r;else x.expenses.push(r);await put(x);if(old)modal.close();else{a.value='';title.value='';$('error').textContent='Expense added. You can add another.'}},'primary');p.append(save)})}
+function depositEditor(t,old){if(!t.fundManagerId)throw Error('Assign a fund manager first');open(old?'Edit deposit':'Add deposit',p=>{let member=select(p,'Member',t.members.map(m=>[m.id,m.name]),old?.member||t.members[0].id),a=field(p,'Amount',old?major(t,old):''),d=field(p,'Date',(old?.date||now()).replace(' ','T'),'datetime-local');a.inputMode='decimal';p.append(btn('Save deposit',async()=>{let x=copy(trip()),r={id:old?.id||uid(),member:member.value,date:d.value.replace('T',' '),...amt(x,parseMinor(a.value,x.currencyScale))};if(old)x.deposits[x.deposits.findIndex(d=>d.id===old.id)]=r;else x.deposits.push(r);await put(x);modal.close()},'primary'))})}
+async function deleteRecord(t,key,id){if(!confirm('Delete this record and recalculate?'))return;let x=copy(t);x[key]=x[key].filter(e=>e.id!==id);await put(x)}
+function memberEditor(t,m){open(m?'Edit member':'Add member',p=>{let n=field(p,'Name',m?.name||'');p.append(btn('Save',async()=>{let x=copy(t);if(m)x.members.find(a=>a.id===m.id).name=n.value.trim();else x.members.push({id:uid(),name:n.value.trim()});await put(x);modal.close()},'primary'))})}
+function memberBreak(t,m){let x=metrics(t),groupPaid=sum(t.expenses.filter(e=>!e.personal&&e.payer===m.id),e=>amountOf(t,e)),personal=sum(t.expenses.filter(e=>e.personal&&e.payer===m.id),e=>amountOf(t,e)),share=sum(t.expenses.filter(e=>!e.personal),e=>split(amountOf(t,e),e.weights).get(m.id)||0),deposits=sum(t.deposits.filter(d=>d.member===m.id),d=>amountOf(t,d));return {groupPaid,personal,share,deposits,net:x.b.get(m.id)}}
+function statusChip(t,n){return el('span',n?(n>0?'Receives ':'Pays ')+fmt(t,Math.abs(n)):'Settled',n?'chip '+(n>0?'pos':'neg'):'muted')}
+function expenseDetails(t,e){let d=el('details');d.append(el('summary',e.title+' · '+fmt(t,amountOf(t,e))),el('p',name(t,e.payer)+' paid · '+e.date+' · '+(e.personal?'Personal':e.weights.length===1?'Payer/one participant only · not shared':e.custom?'Custom':'Equal')+' · '+e.weights.length+' participant(s)','muted'));let s=split(amountOf(t,e),e.weights);for(let m of t.members)d.append(line(m.name,s.has(m.id)?fmt(t,s.get(m.id)):'No charge'));d.append(row(btn('Edit',()=>expenseEditor(t,e)),btn('Delete',()=>deleteRecord(t,'expenses',e.id))));return d}
+function reportText(t){let m=metrics(t);return [t.name+' · '+t.destination,'Total '+fmt(t,m.total),'Group '+fmt(t,m.group),'Personal '+fmt(t,m.personal),...(t.pooled?['Fund balance '+fmt(t,m.fund)]:[]),'Who pays whom',...m.transfers.map(p=>name(t,p.from)+' → '+name(t,p.to)+' '+fmt(t,p.amount)),...t.members.map(a=>{let b=memberBreak(t,a);return a.name+' · group paid '+fmt(t,b.groupPaid)+' · share '+fmt(t,b.share)+' · personal '+fmt(t,b.personal)+' · deposits '+fmt(t,b.deposits)+' · net '+fmt(t,b.net)})].join('\n')}
+async function shareFile(file){if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}let a=el('a');let u=URL.createObjectURL(file);a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+function imageReport(t){open('Share summary image',p=>{let lines=reportText(t).split('\n'),c=el('canvas');c.width=1100;c.height=100+lines.length*65;let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#162723';ctx.font='24px system-ui';lines.forEach((l,i)=>ctx.fillText(l,30,55+i*65,1040));c.style.width='100%';p.append(c);c.toBlob(blob=>{if(blob)p.append(btn('Share PNG',()=>shareFile(new File([blob],'SettleUp-summary.png',{type:'image/png'})),'primary'))},'image/png')})}
+function exportDialog(t){open('Encrypted trip export',p=>{p.append(el('p','Use exactly 8 case-sensitive letters or digits. Share the key separately. Predictable keys can be guessed.'));let k=field(p,'Unlock key','','password');k.autocomplete='off';p.append(btn('Generate random key',()=>{const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let s='';while(s.length<8){let n=crypto.getRandomValues(new Uint8Array(1))[0];if(n<248)s+=chars[n%62]}k.value=s;k.type='text'}),btn('Encrypt and share',async()=>{let pass=k.value;k.value='';let out=await encryptTrip(exportObj(t),pass);await shareFile(new File([out.bytes],out.filename,{type:'application/octet-stream'}))},'primary'))})}
+function importDialog(){open('Import trip',p=>{let f=el('input');f.type='file';f.accept='.sp,.settleup,application/octet-stream';p.append(f);let k=field(p,'Unlock key','','password');k.autocomplete='off';p.append(btn('Decrypt and review',async()=>{let file=f.files[0];if(!file||file.size>MAX_FILE)throw Error('Choose a valid file, up to 2 MiB');let pass=k.value;k.value='';let source=normalizeExport(await decryptTrip(new Uint8Array(await file.arrayBuffer()),pass));mergeReview(source)},'primary'))})}
+function mergeReview(source){if(source.currency!=='INR'&&!store.trips.some(t=>t.id===source.id&&t.currency===source.currency))throw Error('Only INR trips can be imported in domestic mode.');let baseline=store.revision;open('Review import',p=>{let existing=store.trips.find(t=>t.id===source.id);p.append(el('p',source.name+' · '+source.currency+' · '+source.members.length+' members · '+source.expenses.length+' expenses'));if(!existing){p.append(btn('Import as new trip',async()=>{if(store.revision!==baseline)throw Error('Trip list changed. Review again.');await put(source);modal.close()},'primary'));return}if(existing.currency!==source.currency)throw Error('Currency mismatch');let choices=[],draft=copy(existing);for(let key of ['members','expenses','deposits','payments']){p.append(el('h3',key));for(let r of source[key]){let old=existing[key].find(x=>x.id===r.id);if(old&&JSON.stringify(old)===JSON.stringify(r))continue;let possible=!old&&existing[key].some(x=>key==='members'?x.name.toLowerCase()===r.name.toLowerCase():key==='expenses'?x.title.toLowerCase()===r.title.toLowerCase()&&(x.date===r.date||amountOf(existing,x)===amountOf(source,r)):key==='deposits'?x.member===r.member&&(x.date===r.date||amountOf(existing,x)===amountOf(source,r)):x.from===r.from&&x.to===r.to&&amountOf(existing,x)===amountOf(source,r));let on=check(p,(old?'Conflict · ':possible?'Possible duplicate · ':'New · ')+(r.name||r.title||r.date)+(key==='members'?'':' · '+fmt(source,amountOf(source,r))),!old&&!possible&&key!=='payments');if(old){let detail=el('details');detail.append(el('summary','Compare records'),el('pre',JSON.stringify({local:old,incoming:r},null,2)));p.append(detail)}choices.push({key,r,on})}}let settingsChange=['name','destination','pooled','strictFund','fundManagerId'].some(k=>existing[k]!==source[k]),sc=settingsChange?check(p,'Apply incoming trip / fund settings',false):null;p.append(btn('Apply selected changes',async()=>{if(store.revision!==baseline)throw Error('Review changed; reopen import');if(sc?.checked)for(let k of ['name','destination','pooled','strictFund','fundManagerId'])draft[k]=source[k];for(let {key,r,on} of choices)if(on.checked){let i=draft[key].findIndex(x=>x.id===r.id);if(i<0)draft[key].push(r);else draft[key][i]=r}await put(draft);modal.close()},'primary'))})}
+function render(){app.replaceChildren();let editTop=document.getElementById("editTripTop");editTop.hidden=!current||!trip();editTop.onclick=()=>{if(trip())editTrip(trip())};if(!current||!trip()){let totals=new Map();for(let t of store.trips)totals.set(t.currency,(totals.get(t.currency)||0)+metrics(t).total);let hero=el('div',undefined,'hero');hero.append(el('small',store.trips.length+' saved trips'));for(let [c,n] of totals)hero.append(el('div',fmt({currency:c},n),'big'));if(!totals.size)hero.append(el('div','Start a trip','big'));let homeActions=row(btn('New trip',wizard,'primary'));homeActions.classList.add('home-toolbar');app.append(hero,homeActions);for(let t of store.trips){let m=metrics(t);let tripCard=card(t.name,el('p',t.destination+' · '+t.members.length+' members · '+(t.strictFund?'Strict fund':t.pooled?'Flexible fund':'Individual'),'muted'),line('Expenses',fmt(t,m.total)),row(btn('Open',()=>{current=t.id;tab='Overview';render()},'primary'),btn('Delete',async()=>{if(confirm('Delete trip?')){await commit(store.trips.filter(x=>x.id!==t.id));render()}})));tripCard.classList.add('home-trip-card');tripCard.lastElementChild.classList.add('home-trip-actions');app.append(tripCard)}return}let t=trip(),m=metrics(t),h=el('div',undefined,'hero');h.append(el('h2',t.name),el('small',t.destination+' · '+t.members.length+' members · '+t.currency),el('div',fmt(t,t.pooled?m.fund:m.total),'big'),el('small',t.pooled?'Available common fund':'Total expenses'));app.append(h);let nav=el('nav');for(let s of ['Overview','Expenses','Members','Settle','Fund'])nav.append(btn(s,()=>{tab=s;render()},tab===s?'active':''));app.append(nav);let fab=btn('+',()=>expenseEditor(trip()),'primary expense-fab');fab.setAttribute('aria-label','Add expense');fab.title='Add expense';app.append(fab);
+if(tab==='Overview'){let c=card('Trip analytics',line('Total expenses',fmt(t,m.total)),line('Group expenses',fmt(t,m.group)),line('Personal expenses',fmt(t,m.personal)),line('Average group share (informational)',fmt(t,Math.round(m.group/t.members.length))));app.append(c,card('Final settlement',...m.transfers.map(p=>line(name(t,p.from)+' → '+name(t,p.to),fmt(t,p.amount))),...(m.transfers.length?[]:[el('p','No outstanding transfers')])));let grid=el('div',undefined,'grid');for(let a of t.members){let b=memberBreak(t,a);grid.append(card(a.name,statusChip(t,b.net),line('Group paid',fmt(t,b.groupPaid)),line('Group responsibility',fmt(t,b.share)),line('Personal expenses',fmt(t,b.personal)),...(t.pooled?[line('Deposits',fmt(t,b.deposits))]:[])))}app.append(grid);let cats=new Map();for(let e of t.expenses)cats.set(e.group,(cats.get(e.group)||0)+amountOf(t,e));let c2=card('Categories');for(let [k,v] of cats){let pr=el('progress');pr.max=m.total||1;pr.value=v;c2.append(line(k,fmt(t,v)),pr)}app.append(c2);}
+if(tab==='Expenses'){let groups=new Map();for(let e of t.expenses){let k=e.personal?'Personal expenses':e.group;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}for(let [k,es] of groups){let d=el('details');d.append(el('summary',k+' · '+fmt(t,sum(es,e=>amountOf(t,e)))));for(let e of es)d.append(expenseDetails(t,e));app.append(d)}}
+if(tab==='Members'){let memberTools=row(btn('+ Add member',()=>memberEditor(t),'primary'));memberTools.classList.add('member-toolbar');app.append(memberTools);for(let a of t.members){let b=memberBreak(t,a);app.append(card(a.name,statusChip(t,b.net),line('Group paid',fmt(t,b.groupPaid)),line('Group share',fmt(t,b.share)),line('Personal paid',fmt(t,b.personal)),line('Deposits',fmt(t,b.deposits)),row(btn('Edit',()=>memberEditor(t,a)),btn('Remove',async()=>{if(t.members.length===1||a.id===t.fundManagerId||t.expenses.some(e=>e.payer===a.id||e.weights.some(w=>w.member===a.id))||t.deposits.some(d=>d.member===a.id)||t.payments.some(p=>p.from===a.id||p.to===a.id))throw Error('Cannot remove a member with financial history or assigned as manager');if(confirm('Remove member?')){let x=copy(t);x.members=x.members.filter(v=>v.id!==a.id);await put(x)}}))))}}
+if(tab==='Settle'){let active=sum(t.payments.filter(p=>!p.reversed),p=>amountOf(t,p)),pending=sum(m.transfers,p=>p.amount),pr=el('progress');pr.max=active+pending||1;pr.value=pending?active:pr.max;app.append(card('Settlement',el('p',pending?'Outstanding '+fmt(t,pending):'All settled!'),pr,...m.transfers.map(p=>line(name(t,p.from)+' → '+name(t,p.to)+' · '+fmt(t,p.amount),btn('Mark settled',async()=>{if(!confirm('Confirm only if this money was actually transferred.'))return;let x=copy(trip());if(!suggestTransfers(x).some(q=>q.from===p.from&&q.to===p.to&&q.amount===p.amount))throw Error('Suggestion changed');x.payments.push({id:uid(),from:p.from,to:p.to,date:now(),reversed:false,...amt(x,p.amount)});await put(x)})))));let history=card('Payment history');for(let p of t.payments)history.append(line(name(t,p.from)+' → '+name(t,p.to)+' · '+fmt(t,amountOf(t,p))+' · '+p.date,p.reversed?el('span','Undone','muted'):btn('Undo',async()=>{if(confirm('Undo recorded payment?')){let x=copy(t);x.payments.find(q=>q.id===p.id).reversed=true;await put(x)}})));app.append(history,row(btn('Share image',()=>imageReport(t))));let why=el('details');why.append(el('summary','Why these amounts?'));for(let e of t.expenses)why.append(expenseDetails(t,e));app.append(why)}
+if(tab==='Fund'){if(!t.pooled){app.append(card('No common fund',btn('Enable fund',()=>editTrip(t))));return}app.append(card('Common fund',line('Manager',t.fundManagerId?name(t,t.fundManagerId):'Unassigned'),line('Collected',fmt(t,m.deposit)),line('Spent from fund',fmt(t,m.spent)),line('Available',fmt(t,m.fund)),row(btn('+ Deposit',()=>depositEditor(t),'primary'),btn('Request deposits',()=>open('Request deposits',p=>{let a=field(p,'Optional amount per member');p.append(btn('Share request',async()=>{let text='Please contribute '+(a.value?fmt(t,parseMinor(a.value,t.currencyScale))+' ':'')+'to '+t.name+' fund managed by '+name(t,t.fundManagerId);if(navigator.share)await navigator.share({text});else if(navigator.clipboard)await navigator.clipboard.writeText(text);else await shareFile(new File([text],'request.txt',{type:'text/plain'}))}));})))));let c=card('Deposits');for(let d of t.deposits)c.append(line(name(t,d.member)+' · '+fmt(t,amountOf(t,d))+' · '+d.date,row(btn('Edit',()=>depositEditor(t,d)),btn('Delete',()=>deleteRecord(t,'deposits',d.id)))));app.append(c)}}
+$('home').onclick=()=>{current=null;render()};$('settings').onclick=settings;init().catch(e=>{blocked=true;$('status').textContent='Storage recovery required. Existing data was not overwritten. '+e.message});
+
+</script><style>body{padding-bottom:env(safe-area-inset-bottom,0px)}#pwaInstall{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--surface-card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;box-shadow:0 3px 12px #0002}#pwaInstall[hidden]{display:none}</style><button id="pwaInstall" hidden>Install SettleUp</button><script>
+(()=>{const button=document.getElementById('pwaInstall');let promptEvent=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;button.hidden=false});button.addEventListener('click',async()=>{if(!promptEvent)return;const p=promptEvent;promptEvent=null;button.hidden=true;try{await p.prompt();await p.userChoice}catch(e){console.warn('Install prompt unavailable',e)}});window.addEventListener('appinstalled',()=>{button.hidden=true;promptEvent=null});if('serviceWorker' in navigator && window.isSecureContext){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline cache unavailable',e)))} })();
+</script></body></html>
