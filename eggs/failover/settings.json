@@ -1,7 +1,7 @@
 {
   "enabled": true,
   "attachTo": "Cross-account AWS infrastructure",
-  "hint": "Take down a region 👀",
+  "hint": "",
   "from": "Account A",
   "regions": ["Region 1", "Region 2"],
   "steps": [

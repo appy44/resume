@@ -14,7 +14,7 @@
     {
       "icon": "cubes",
       "title": "Conditional infrastructure",
-      "text": "Code that provisions only what each environment needs, with no drift between them."
+      "text": "Code that provisions only what each environment needs, which keeps them consistent."
     },
     {
       "icon": "sitemap",

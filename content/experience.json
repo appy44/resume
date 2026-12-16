@@ -102,6 +102,7 @@
         "ERP product"
       ],
       "points": [
+        "Migrated a legacy ASP system to Angular, with separate client and back-office apps, and C# .NET APIs shared by the web and Android apps.",
         "Proposed and delivered the ERP's move from web to native Android, leading a two-member team.",
         "Built QR code tracking for batches, and supported the move of a legacy ERP to a modular architecture."
       ],
@@ -109,6 +110,8 @@
         "Led a team of 2"
       ],
       "tools": [
+        "Angular",
+        "C# .NET",
         "Java",
         "Android"
       ]

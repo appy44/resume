@@ -3,8 +3,8 @@
   "titleTeaser": "Cloud Architect (beta)",
   "greeting": "Hello, I am",
   "lines": [
-    "Results-driven developer | {{years}} years experience",
-    "Java | Python | AWS | Backend services",
+    "I design cloud platforms that other teams build on",
+    "{{years}} years experience | Java | Python | AWS | Backend services",
     "I design scalable systems | love automation and clean code."
   ],
   "shineLine": 3,

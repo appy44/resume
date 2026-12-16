@@ -22,6 +22,12 @@
       ]
     },
     {
+      "name": "Frontend",
+      "skills": [
+        "Angular"
+      ]
+    },
+    {
       "name": "AWS",
       "skills": [
         "Lambda",

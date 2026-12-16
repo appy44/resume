@@ -1,6 +1,6 @@
 // Copy protection: text, images, right-click, save, print and developer tool shortcuts.
 // Messages and the on/off switch are in content/protection.json.
-// Email links are left alone on purpose, so a recruiter can always copy the address.
+// Email links and the part named in "copyAllowedIn" are left alone on purpose, so a recruiter can copy the address and the skills.
 (function () {
     const text = JSON.parse(document.getElementById("guard-text").textContent);
     const toast = document.getElementById("guard-toast");
@@ -18,7 +18,7 @@
     }
 
     const element = (node) => node && (node.nodeType === 1 ? node : node.parentElement);
-    const allowed = (node) => !!element(node)?.closest('a[href^="mailto:"], input, textarea');
+    const allowed = (node) => !!element(node)?.closest('a[href^="mailto:"], input, textarea' + (text.copyAllowedIn ? ", " + text.copyAllowedIn : ""));
     const emailSelected = () => {
         const s = window.getSelection();
         return !!s && !s.isCollapsed && allowed(s.anchorNode) && allowed(s.focusNode);
