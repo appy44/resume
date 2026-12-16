@@ -1,0 +1,15 @@
+{
+  "heading": "Education",
+  "degrees": [
+    {
+      "icon": "graduation-cap",
+      "name": "Master of Computer Science",
+      "level": "Postgraduate degree"
+    },
+    {
+      "icon": "code",
+      "name": "Bachelor of Computer Science",
+      "level": "Undergraduate degree"
+    }
+  ]
+}

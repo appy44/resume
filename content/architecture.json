@@ -1,0 +1,25 @@
+{
+  "heading": "What I design",
+  "items": [
+    {
+      "icon": "cloud",
+      "title": "Cross-account AWS infrastructure",
+      "text": "Systems that work across several AWS accounts, with multi-region failover."
+    },
+    {
+      "icon": "cubes",
+      "title": "Conditional infrastructure",
+      "text": "Code that provisions only what each environment needs, which fixed drift between shared and private AWS environments."
+    },
+    {
+      "icon": "sitemap",
+      "title": "Platform SDKs and feature flags",
+      "text": "Shared building blocks with their own caching, so many teams can use one service without overloading it."
+    },
+    {
+      "icon": "heartbeat",
+      "title": "Early failure detection",
+      "text": "Synthetic monitoring and alerts that find problems before users report them."
+    }
+  ]
+}

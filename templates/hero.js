@@ -1,0 +1,30 @@
+module.exports = (d, { site, esc }) => {
+    const bars = (s) => esc(s).replace(/\|/g, '<span class="test-line">|</span>');   // pink dividers
+    return `<section class="hero-card">
+    <div class="hero-content">
+        <div class="hero-text">
+            <p class="subtitle">${bars(d.title)}</p>
+            <h1>${esc(d.greeting)} <span class="highlight">${esc(site.name)}</span></h1>
+            <div class="tagline">
+${d.lines.map((x) => `                <p>${bars(x)}</p>`).join("\n")}
+            </div>
+            <div class="hero-actions">
+                <button class="hire-btn hm-trigger" type="button" onclick="HM.open()">${esc(d.hireButton)}</button>
+                <a class="cv-btn" href="${esc(site.cv)}" download>${esc(d.cvButton)}</a>
+            </div>
+            <div class="social-icons">
+                <div class="icon-wrapper">
+                    <a href="${esc(site.linkedin)}" class="neon-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="mailto:${esc(site.email)}" class="neon-icon" aria-label="Send me an email"><i class="fa fa-envelope" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <!-- Profile image with googly eyes -->
+        <div class="hero-image googly-wrapper">
+            <img src="${esc(d.image)}" width="250" height="250" alt="${esc(d.imageDescription)}" id="mayur-img">
+            <div class="eye eye-left"><div class="pupil"></div></div>
+            <div class="eye eye-right"><div class="pupil"></div></div>
+        </div>
+    </div>
+</section>`;
+};

@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "number": "60 to 70%",
+      "text": "fewer ServiceNow incidents, through proactive monitoring"
+    },
+    {
+      "number": "90%",
+      "text": "less manual testing effort, through automated tests in Jenkins"
+    },
+    {
+      "number": "25+",
+      "text": "Java APIs designed and deployed for one client"
+    }
+  ]
+}

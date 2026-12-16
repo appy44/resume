@@ -1,0 +1,137 @@
+{
+  "heading": "Experience",
+  "intro": "Latest first. Pick a job to see what I did there.",
+  "currentLabel": "Currently working here",
+  "jobs": [
+    {
+      "shortName": "Principal",
+      "role": "Lead Software Engineer",
+      "company": "Principal Financial Group",
+      "from": "Sep 2025",
+      "to": "today",
+      "domains": [
+        "Finance",
+        "Infrastructure"
+      ],
+      "points": [
+        "Architect distributed backend systems for scale and resilience, including feature flag systems.",
+        "Designed Java and Node.js SDKs with their own caching and polling, which cut API calls and keep reads fast.",
+        "Lead design discussions, work with enterprise architects, and build reusable AWS CDK modules."
+      ],
+      "highlights": [],
+      "tools": [
+        "Java",
+        "Node.js",
+        "Feature flags",
+        "AWS CDK"
+      ]
+    },
+    {
+      "shortName": "Yash",
+      "role": "Module Lead",
+      "company": "Yash Technologies, for John Deere",
+      "from": "May 2023",
+      "to": "Sep 2025",
+      "domains": [
+        "Finance"
+      ],
+      "points": [
+        "Designed cross-account AWS infrastructure with multi-region failover, plus APIs and batch automation.",
+        "Built synthetic monitoring and alerts that detect system failures before users report them.",
+        "Fixed infrastructure drift between shared and private AWS environments, and automated testing in Jenkins."
+      ],
+      "highlights": [
+        "60 to 70% fewer incidents",
+        "90% less manual testing"
+      ],
+      "tools": [
+        "AWS",
+        "Terraform",
+        "New Relic"
+      ]
+    },
+    {
+      "shortName": "Capgemini",
+      "role": "Senior Software Developer",
+      "company": "Capgemini, for Vanguard",
+      "from": "Dec 2020",
+      "to": "May 2023",
+      "domains": [
+        "Finance"
+      ],
+      "points": [
+        "Designed and built multiple Spring Boot microservices and batch jobs on AWS, using EC2 and Lambda.",
+        "Led a team of four engineers and delivered sprint commitments on schedule."
+      ],
+      "highlights": [],
+      "tools": [
+        "Spring Boot",
+        "EC2",
+        "Lambda",
+        "DynamoDB"
+      ]
+    },
+    {
+      "shortName": "Experis",
+      "role": "Java Developer",
+      "company": "Experis IT, for IBM",
+      "from": "Dec 2018",
+      "to": "Dec 2020",
+      "domains": [
+        "Telecom"
+      ],
+      "points": [
+        "Designed 25+ Java APIs and built voice-response (IVR) applications with VXML and Genesys.",
+        "Worked on system consolidation during the Idea and Vodafone merger."
+      ],
+      "highlights": [
+        "25+ Java APIs"
+      ],
+      "tools": [
+        "Java",
+        "VXML",
+        "Genesys"
+      ]
+    },
+    {
+      "shortName": "e-Aaria",
+      "role": "Software Developer",
+      "company": "e-Aaria Software Solutions",
+      "from": "Jul 2016",
+      "to": "Nov 2018",
+      "domains": [
+        "ERP product"
+      ],
+      "points": [
+        "Proposed and delivered the ERP's move from web to native Android, leading a two-member team.",
+        "Built QR code tracking for batches, and supported the move of a legacy ERP to a modular architecture."
+      ],
+      "highlights": [
+        "Led a team of 2"
+      ],
+      "tools": [
+        "Java",
+        "Android"
+      ]
+    },
+    {
+      "shortName": "Evoke",
+      "role": "Software Engineer",
+      "company": "Evoke Systems",
+      "from": "Jul 2015",
+      "to": "Jun 2016",
+      "domains": [
+        "ERP product"
+      ],
+      "points": [
+        "Developed ERP desktop modules, UML diagrams and technical documentation."
+      ],
+      "highlights": [
+        "First role"
+      ],
+      "tools": [
+        "UML"
+      ]
+    }
+  ]
+}

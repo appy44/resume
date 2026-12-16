@@ -1,0 +1,22 @@
+{
+  "name": "Mayur Sontale",
+  "years": "11+",
+  "email": "mayursontale@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/mayur-sontale-6697739b/",
+  "url": "https://mayursontale.in/",
+  "cv": "cv/Mayur_Sontale_CV.pdf",
+  "pageTitle": "Mayur Sontale | Lead Software Engineer, Cloud and Platform Architecture",
+  "googleDescription": "Mayur Sontale is a Lead Software Engineer focused on cloud and platform architecture, with {{years}} years of experience in Java, Spring Boot, Node.js, Python, AWS and Terraform.",
+  "shareTitle": "Mayur Sontale | Lead Software Engineer",
+  "shareDescription": "{{years}} years of building cloud backends, SDKs and infrastructure that other teams rely on.",
+  "sections": [
+    "hero",
+    "architecture",
+    "results",
+    "about",
+    "experience",
+    "skills",
+    "projects",
+    "education"
+  ]
+}

@@ -1,0 +1,134 @@
+/* Additions for the 2026 update. Uses the colour variables from style.css, so dark mode works. */
+:focus-visible { outline: 3px solid #d6336c; outline-offset: 3px; }
+main h3 { color: var(--text-color); }
+p, li { line-height: 1.6; }
+
+.hero-text { max-width: 540px; }
+.tagline { margin: 12px 0 22px; }
+.tagline p { font-weight: 600; line-height: 1.6; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0 0 22px; }
+.hero-actions .hire-btn, .cv-btn { margin: 0; min-height: 46px; display: inline-flex; align-items: center; padding: 10px 24px; border-radius: 50px; font-size: 1em; font-family: inherit; text-decoration: none; cursor: pointer; }
+.hero-actions .hire-btn, .hero-actions .hire-btn:hover { background: #c92a5b; color: #fff; }
+.cv-btn { background: transparent; color: var(--text-color); border: 2px solid currentColor; transition: border-color .3s; }
+.cv-btn:hover { border-color: var(--neon-glow); }
+.icon-wrapper { gap: 8px; }
+.neon-icon { display: inline-flex; align-items: center; width: 44px; height: 44px; font-size: 1.25em; }
+.hero-image img { height: auto; }
+
+#results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 36px; }
+.result strong { display: block; font-size: 2.3em; line-height: 1.1; color: #d6336c; }
+.result span { display: block; margin-top: 6px; line-height: 1.45; }
+[data-theme=night] .result strong, [data-theme=night] .hero-text .highlight, [data-theme=night] .hero-text .subtitle { color: #ff7fa8; }
+
+/* Architecture focus */
+.focus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin-top: 18px; }
+.focus > div { display: grid; align-content: start; grid-template-rows: auto 1fr; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; }
+.focus i { grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--accent-bg); color: #c92a5b; font-size: 1.2em; }
+.focus h3 { font-size: 1.1em; line-height: 1.4; }
+[data-theme=night] .focus i { color: #ff7fa8; }
+
+/* Experience. Same HTML for every screen:
+   wide screens = pipeline with one card below, phones = vertical timeline you tap open. */
+.exp-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.exp-head h2 { margin: 0; }
+#jobs-all { flex: none; white-space: nowrap; }
+.job-tab { font: inherit; color: var(--text-color); background: none; border: 0; cursor: pointer; }
+.job-tab span, .job-tab strong { display: block; line-height: 1.4; }
+.job-tab .fa-building { display: flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; border: 3px solid #d6336c; background: var(--content-bg); color: #d6336c; transition: background .25s, color .25s, transform .25s; }
+.job-panel { color: var(--text-color); }
+.job-panel h3 { font-size: 1.3em; line-height: 1.3; }
+.job-co { font-weight: 600; }
+.job-when { margin-top: 6px; }
+.job-work ul { margin: 0 0 0 18px; padding: 0; }
+.job-work li { margin: 0 0 8px; }
+.job-work li::marker { color: #d6336c; }
+.pills, .job-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { border: 1px solid currentColor; border-radius: 20px; padding: 2px 12px; font-size: .92em; }
+.pill.live { background: #1b7a45; border-color: #1b7a45; color: #fff; }
+.job-tags { margin-top: 14px; }
+.job-tags span { background: var(--content-bg); border-radius: 20px; padding: 4px 13px; font-size: .95em; }
+.job-tags .win { background: #c92a5b; color: #fff; font-weight: 600; }
+[data-theme=night] .job-tab .fa-building { color: #ff7fa8; }
+
+@media (min-width: 769px) {
+    .career { position: relative; display: grid; grid-template-columns: repeat(var(--jobs, 6), minmax(0, 1fr)); margin-top: 24px; }
+    .career::before { content: ""; position: absolute; top: 24px; left: calc(50% / var(--jobs, 6)); right: calc(50% / var(--jobs, 6)); height: 3px; background: #d6336c; }
+    .job { display: contents; }
+    .job-tab { grid-row: 1; position: relative; padding: 0 2px; text-align: center; }
+    .job-tab .fa-building { width: 50px; height: 50px; margin: 0 auto 8px; font-size: 1.15em; }
+    .job-tab:hover .fa-building { transform: scale(1.08); }
+    .tab-phone, .job-tab .fa-chevron-down { display: none !important; }
+    .job-tab .chip { display: inline-block; padding: 4px 13px; border: 2px solid transparent; border-radius: 20px; font-weight: 600; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
+    .job-tab:hover .chip { border-color: #d6336c; }
+    .job-tab .years { font-size: .92em; }
+    .current .job-tab .fa-building, .current .chip { background: #c92a5b; border-color: #c92a5b; color: #fff; }
+    .job-panel { display: none; grid-row: 2; grid-column: 1 / -1; grid-template-columns: 260px minmax(0, 1fr); gap: 12px 32px; margin-top: 22px; padding: 26px 28px; border-radius: 16px; background: var(--accent-bg); }
+    .current .job-panel { display: grid; animation: jobIn .3s ease-out; }
+    .pills { margin-top: 12px; }
+    /* show all: every card, no pipeline */
+    .show-all .career { display: block; margin-top: 18px; }
+    .show-all .career::before, .show-all .job-tab { display: none; }
+    .show-all .job-panel { display: grid; margin: 0 0 14px; animation: none; }
+}
+@media (min-width: 769px) and (max-width: 900px) { .job-tab .chip { padding: 3px 7px; font-size: .86em; } .job-tab .years { font-size: .82em; } .job-panel { grid-template-columns: 210px minmax(0, 1fr); } }
+
+@media (max-width: 768px) {
+    #jobs-all { padding: 8px 16px; min-height: 44px; }
+    .career { margin-top: 14px; }
+    .job { position: relative; display: flow-root; }
+    .job:not(:last-child)::before { content: ""; position: absolute; left: 20px; top: 34px; bottom: -14px; width: 3px; background: #d6336c; }
+    .job-tab { position: relative; display: grid; grid-template-columns: 43px minmax(0, 1fr) 20px; align-items: start; gap: 14px; width: 100%; padding: 12px 0; text-align: left; }
+    .job-tab .fa-building { width: 43px; height: 43px; font-size: 1.05em; }
+    .tab-wide, .job-facts h3, .job-facts .job-co, .job-facts .job-when { display: none !important; }
+    .tab-phone strong { font-size: 1.1em; }
+    .tab-phone .years { font-size: .94em; }
+    .job-tab .fa-chevron-down { margin-top: 14px; text-align: center; transition: transform .25s; }
+    .open .fa-chevron-down { transform: rotate(180deg); }
+    .open .job-tab .fa-building { background: #c92a5b; border-color: #c92a5b; color: #fff; }
+    .job-panel { display: none; margin: 0 0 12px 57px; padding: 16px; border-radius: 14px; background: var(--accent-bg); }
+    .open .job-panel { display: block; animation: jobIn .25s ease-out; }
+    .job-facts { margin-bottom: 12px; }
+}
+@keyframes jobIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Education: degree cards */
+.degrees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.degree { display: flex; align-items: center; gap: 18px; padding: 22px; border-radius: 16px; background: var(--accent-bg); transition: transform .3s, box-shadow .3s; }
+.degree:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0, 0, 0, .14); }
+.degree i { flex: none; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: #c92a5b; color: #fff; font-size: 1.6em; }
+.degree h3 { font-size: 1.15em; line-height: 1.3; }
+
+.skill-group { font-size: 1.05em; margin: 18px 0 4px; }
+#skills .skills { justify-content: flex-start; gap: 10px; padding: 6px 0; }
+#skills .skill-chip { margin: 0; min-width: 0; width: auto; display: inline-block; }
+.skill-chip:not([data-exp])::after { display: none; }
+[data-theme=night] .skill-chip:hover { color: #222; }
+
+.simple-list { margin: 8px 0 0 20px; }
+.simple-list li::marker { color: #d6336c; }
+#education h2 { margin-bottom: 16px; }
+footer p { margin: 6px 0; }
+footer a { display: inline-block; padding: 8px 0; font-weight: 600; }
+
+.hm-modal { padding: 16px; }
+.hm-typewriter { color: var(--text-color); overflow-wrap: anywhere; }
+.hm-modal-content { max-height: calc(100vh - 32px); overflow-y: auto; }
+.hm-close { background: none; border: 0; width: 44px; height: 44px; top: 8px; right: 10px; color: var(--text-color); }
+
+#particles-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+#particles-bg canvas { width: 100%; height: 100%; display: block; }
+
+.theme-toggle .slider { top: 0; left: 0; }
+
+/* keep the dark mode switch clear of the first card */
+@media (max-width: 1100px) { .hero-card { margin-top: 48px; } .theme-toggle { margin: 0; top: 14px; position: absolute; } }
+@media (max-width: 768px) {
+    .hero-content { align-items: flex-start; }
+    .hero-image { align-self: center; }
+    .hero-card { padding: 26px 22px; }
+    #results, .degrees, .focus { grid-template-columns: minmax(0, 1fr); }
+    section { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 420px) { section { padding: 24px 18px; } }
+@media print { .career { display: block !important; } .job-panel { display: block !important; } .job-facts * { display: revert !important; } .job-tab, .theme-toggle, #particles-bg, #jobs-all { display: none !important; } }

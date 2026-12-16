@@ -1,0 +1,50 @@
+{
+  "heading": "Skills",
+  "groups": [
+    {
+      "name": "Architecture",
+      "skills": [
+        "System design",
+        "Distributed systems",
+        "Microservices",
+        "Event-driven systems",
+        "Platform engineering"
+      ]
+    },
+    {
+      "name": "Backend",
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "Node.js",
+        "Python",
+        "REST APIs"
+      ]
+    },
+    {
+      "name": "AWS",
+      "skills": [
+        "Lambda",
+        "API Gateway",
+        "DynamoDB",
+        "S3",
+        "SQS and SNS",
+        "EventBridge",
+        "Step Functions"
+      ]
+    },
+    {
+      "name": "Infrastructure and databases",
+      "skills": [
+        "Terraform",
+        "AWS CDK",
+        "CloudFormation",
+        "Jenkins",
+        "GitHub Actions",
+        "MySQL",
+        "SQL Server",
+        "Oracle"
+      ]
+    }
+  ]
+}

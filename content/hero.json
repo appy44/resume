@@ -1,0 +1,13 @@
+{
+  "title": "Lead Software Engineer | Cloud and Platform Architecture",
+  "greeting": "Hello, I am",
+  "lines": [
+    "Results-driven developer | {{years}} years experience",
+    "Java | Python | AWS | Backend services",
+    "I design scalable systems | love automation and clean code."
+  ],
+  "hireButton": "Hire Me",
+  "cvButton": "Download CV",
+  "image": "images/developer-profile.webp",
+  "imageDescription": "Cartoon portrait of Mayur"
+}
