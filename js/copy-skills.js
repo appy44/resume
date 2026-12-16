@@ -1,4 +1,5 @@
-// Skills: click one to copy it. After two, the "Copy all" button appears and lights up. Messages: content/skills.json
+// Skills: click one to copy it. After two, the "Copy all" button appears and lights up.
+// Trying to select, copy or right-click here shows a hint to click instead. Messages: content/skills.json
 (function () {
     const section = document.getElementById("skills"), all = document.getElementById("skills-copy");
     const toast = document.createElement("div");
@@ -7,8 +8,9 @@
     document.body.append(toast);
 
     let timer;
-    function say(message) {
+    function say(message, hint = false) {
         toast.textContent = message;
+        toast.classList.toggle("hint", hint);
         toast.classList.add("show");
         clearTimeout(timer);
         timer = setTimeout(() => toast.classList.remove("show"), 1800);
@@ -31,12 +33,15 @@
         setTimeout(() => target.classList.remove("copied"), 900);
     }
 
-    // "Copy all" stays hidden until someone has copied two different skills, or selected some and copied them
+    // "Copy all" stays hidden until someone has copied two different skills
     const used = new Set();
-    let headSeen = true, sectionSeen = true;
-    const place = () => all.classList.toggle("floating", all.classList.contains("highlight") && !headSeen && sectionSeen);   // heading off screen: show it near the bottom until it is used
-    new IntersectionObserver(([e]) => { headSeen = e.isIntersecting; place(); }).observe(all.parentElement);
-    new IntersectionObserver(([e]) => { sectionSeen = e.isIntersecting; place(); }).observe(section);
+    // when the heading is off screen the button floats near the bottom, but only while the Skills card is behind it
+    function place() {
+        const card = section.getBoundingClientRect(), head = all.parentElement.getBoundingClientRect(), bottom = window.innerHeight;
+        const headSeen = head.bottom > 0 && head.top < bottom;
+        all.classList.toggle("floating", all.classList.contains("highlight") && !headSeen && card.top < bottom - 150 && card.bottom > bottom - 64);
+    }
+    for (const name of ["scroll", "resize"]) window.addEventListener(name, () => { if (all.classList.contains("highlight")) place(); }, { passive: true });
     function reveal() { all.classList.add("ready", "highlight"); place(); }
 
     const one = (chip) => {
@@ -45,7 +50,7 @@
         if (used.size === 2) reveal();
     };
     for (const chip of section.querySelectorAll(".skill-chip")) {
-        chip.addEventListener("click", () => { if (getSelection().isCollapsed) one(chip); });   // not while someone is selecting text
+        chip.addEventListener("click", (e) => { one(chip); if (e.detail) chip.blur(); });   // no focus ring left after a mouse click
         chip.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); one(chip); } });
     }
     all.addEventListener("click", () => {
@@ -54,6 +59,20 @@
         const list = [...section.querySelectorAll(".skills")].map((group) => `${group.previousElementSibling.textContent}: ${[...group.querySelectorAll(".skill-chip")].map((chip) => chip.textContent).join(", ")}`);
         copy(list.join("\n"), all.dataset.copiedAll, all);
     });
-    // copying a selection with Ctrl + C or the right-click menu
-    section.addEventListener("copy", () => { if (getSelection().isCollapsed) return; say(all.dataset.copiedText); if (!all.classList.contains("ready")) reveal(); });
+
+    // someone tries to select the text: light up the skills and say what to do
+    let glow, from = null;
+    window.hintSkills = () => {   // also called by js/protection.js
+        say(all.dataset.hint, true);
+        section.classList.add("click-me");
+        clearTimeout(glow);
+        glow = setTimeout(() => section.classList.remove("click-me"), 1500);
+    };
+    section.addEventListener("pointerdown", (e) => { from = e.pointerType === "mouse" && e.button === 0 && !e.target.closest("button") ? e : null; });
+    window.addEventListener("pointerup", () => { from = null; });
+    section.addEventListener("pointermove", (e) => {
+        if (!from || Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) < 14) return;
+        from = null;
+        window.hintSkills();
+    });
 })();

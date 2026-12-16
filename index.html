@@ -232,7 +232,7 @@
 </section>
 
 <section id="skills">
-    <div class="skills-head"><h2>Skills</h2><button type="button" class="cv-btn" id="skills-copy" data-copied="✅ Copied: {skill}" data-copied-all="✅ All skills copied" data-copied-text="✅ Copied">Copy all</button></div>
+    <div class="skills-head"><h2>Skills</h2><button type="button" class="cv-btn" id="skills-copy" data-copied="Copied: {skill}" data-copied-all="All skills copied" data-hint="Click a skill to copy it">Copy all</button></div>
     <h3 class="skill-group">Architecture</h3>
     <div class="skills">
         <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">System design</span>
@@ -339,10 +339,9 @@
 <script src="js/hobbies.js"></script>
 <script src="js/animated-cursor.js"></script>
 <!-- Copy protection -->
-<style>#skills { -webkit-user-select: text; user-select: text; }</style>
 <div id="guard-toast" class="guard-toast" role="status"></div>
 <p id="guard-print">This page is not for printing. Please download my CV at https://mayursontale.in/</p>
-<script type="application/json" id="guard-text">{"copyAllowedIn":"#skills","messages":{"rightClick":["😜 Right-click is taking a day off."],"copy":["✋ Nice try! This content is not for copying.","😄 Like it? Hire the person who built it."],"image":["🖼️ That picture stays here."],"save":["💾 No need to save it. It is always online."],"print":["🖨️ Please use the Download CV button instead."],"devtools":["🕵️ Hello Detective! Developer tools are off-limits 😅"]},"clipboardText":"© Mayur Sontale | https://mayursontale.in/"}</script>
+<script type="application/json" id="guard-text">{"messages":{"rightClick":["😜 Right-click is taking a day off."],"copy":["✋ Nice try! This content is not for copying.","😄 Like it? Hire the person who built it."],"image":["🖼️ That picture stays here."],"save":["💾 No need to save it. It is always online."],"print":["🖨️ Please use the Download CV button instead."],"devtools":["🕵️ Hello Detective! Developer tools are off-limits 😅"]},"clipboardText":"© Mayur Sontale | https://mayursontale.in/"}</script>
 <script src="js/protection.js"></script>
 <!-- Easter eggs -->
 <div id="egg-hint" class="egg-hint" aria-hidden="true"></div>
@@ -359,6 +358,6 @@
 <script src="eggs/incident/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Early failure detection&quot;,&quot;hint&quot;:&quot;&quot;,&quot;title&quot;:&quot;Monitoring&quot;,&quot;steps&quot;:[&quot;🔴 demo-service is down&quot;,&quot;🟡 Synthetic check caught it, rolling back&quot;,&quot;🟢 Fixed. No user noticed.&quot;]}"></script>
 <link rel="stylesheet" href="eggs/sdk-ghost/egg.css">
 <script src="eggs/sdk-ghost/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Platform SDKs&quot;,&quot;hint&quot;:&quot;Something is haunting my SDKs 👻&quot;,&quot;next&quot;:&quot;scroll or click for next&quot;,&quot;nextOnPhone&quot;:&quot;tap for next&quot;,&quot;sdks&quot;:[{&quot;name&quot;:&quot;Caching library&quot;,&quot;does&quot;:&quot;Invalidate, refresh, polling&quot;},{&quot;name&quot;:&quot;Observability integration&quot;,&quot;does&quot;:&quot;Trace propagation, standard logging&quot;}]}"></script>
-<script src="eggs/tab-message/egg.js" data-settings="{&quot;away&quot;:&quot;👋 Come back, the build passed!&quot;,&quot;back&quot;:&quot;✅ Welcome back&quot;}"></script>
+<script src="eggs/tab-message/egg.js" data-settings="{&quot;away&quot;:&quot;Come back, the build passed!&quot;,&quot;back&quot;:&quot;Welcome back&quot;}"></script>
 </body>
 </html>

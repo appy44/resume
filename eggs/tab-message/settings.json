@@ -1,5 +1,5 @@
 {
   "enabled": true,
-  "away": "👋 Come back, the build passed!",
-  "back": "✅ Welcome back"
+  "away": "Come back, the build passed!",
+  "back": "Welcome back"
 }

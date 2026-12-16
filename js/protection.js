@@ -1,6 +1,7 @@
 // Copy protection: text, images, right-click, save, print and developer tool shortcuts.
 // Messages and the on/off switch are in content/protection.json.
-// Email links and the part named in "copyAllowedIn" are left alone on purpose, so a recruiter can copy the address and the skills.
+// Email links are left alone on purpose, so a recruiter can always copy the address.
+// In Skills, the message says to click a skill instead (js/copy-skills.js).
 (function () {
     const text = JSON.parse(document.getElementById("guard-text").textContent);
     const toast = document.getElementById("guard-toast");
@@ -18,12 +19,17 @@
     }
 
     const element = (node) => node && (node.nodeType === 1 ? node : node.parentElement);
-    const allowed = (node) => !!element(node)?.closest('a[href^="mailto:"], input, textarea' + (text.copyAllowedIn ? ", " + text.copyAllowedIn : ""));
+    const allowed = (node) => !!element(node)?.closest('a[href^="mailto:"], input, textarea');
     const emailSelected = () => {
         const s = window.getSelection();
         return !!s && !s.isCollapsed && allowed(s.anchorNode) && allowed(s.focusNode);
     };
-    const stop = (e, kind) => { e.preventDefault(); e.stopPropagation(); say(kind); };
+    const stop = (e, kind) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const inSkills = (kind === "copy" || kind === "rightClick") && (element(e.target)?.closest("#skills") || document.querySelector("#skills:hover"));
+        if (inSkills && window.hintSkills) window.hintSkills(); else say(kind);
+    };
     const on = (name, fn) => window.addEventListener(name, fn, true);
 
     on("contextmenu", (e) => { if (!allowed(e.target)) stop(e, element(e.target)?.closest("img, .googly-wrapper") ? "image" : "rightClick"); });

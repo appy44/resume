@@ -226,6 +226,10 @@ body:has(#guard-toast) a[href^="mailto:"] { -webkit-user-select: text; user-sele
 .skill-chip { cursor: pointer; }
 #skills .skill-chip.copied, #skills #skills-copy.copied { background: #1b7a45; border-color: #1b7a45; color: #fff; }
 .copy-toast { background: #1b7a45; }
+.copy-toast.hint { background: #c92a5b; }
+#skills { -webkit-user-select: none; user-select: none; }
+.click-me .skill-chip { animation: click-me .75s ease-in-out 2; }
+@keyframes click-me { 50% { border-color: #c92a5b; box-shadow: 0 0 0 3px rgba(201, 42, 91, .25); } }
 #skills-copy { opacity: 0; visibility: hidden; transform: scale(.85); transition: opacity .3s ease, transform .35s cubic-bezier(.34, 1.5, .64, 1), visibility .3s, background .25s ease; }
 #skills-copy.ready { opacity: 1; visibility: visible; transform: none; }
 #skills-copy.highlight { background: #c92a5b; border-color: #c92a5b; color: #fff; animation: copy-glow 1.4s ease-in-out infinite; }

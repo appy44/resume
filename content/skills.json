@@ -1,9 +1,9 @@
 {
   "heading": "Skills",
   "copyAll": "Copy all",
-  "copied": "✅ Copied: {skill}",
-  "copiedAll": "✅ All skills copied",
-  "copiedText": "✅ Copied",
+  "copied": "Copied: {skill}",
+  "copiedAll": "All skills copied",
+  "hint": "Click a skill to copy it",
   "groups": [
     {
       "name": "Architecture",
