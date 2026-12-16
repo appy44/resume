@@ -1,8 +1,7 @@
 {
   "enabled": true,
   "attachTo": "Principal Financial Group",
-  "flag": "new-card-design",
-  "on": "on",
-  "off": "off",
-  "note": "Changed live. No redeploy needed."
+  "afterPoint": "feature flag",
+  "off": "Try one",
+  "on": "No redeploy"
 }

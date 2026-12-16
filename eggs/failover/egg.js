@@ -10,7 +10,7 @@
     const scene = document.createElement("div");
     scene.className = "fo-scene";
     scene.setAttribute("aria-hidden", "true");
-    scene.innerHTML = `<svg viewBox="0 0 360 72">
+    scene.innerHTML = `<svg viewBox="2 0 352 72" preserveAspectRatio="xMinYMin meet">
         <path class="fo-line fo-line1" d="M92 36 C160 36 190 17 262 17"></path>
         <path class="fo-line fo-line2" d="M92 36 C160 36 190 55 262 55"></path>
         ${dots("one")}${dots("two")}
@@ -27,10 +27,14 @@
     function stop() {
         timers.forEach(clearTimeout);
         timers = [];
-        item.classList.remove("fo-on", "fo-down", "fo-moved");
+        item.classList.remove("fo-on");
+        timers.push(setTimeout(() => item.classList.remove("fo-play", "fo-down", "fo-moved"), 450));   // the picture keeps its last state while it fades out
     }
     function play() {
-        stop();
+        timers.forEach(clearTimeout);
+        timers = [];
+        item.classList.remove("fo-down", "fo-moved");
+        item.classList.add("fo-play");
         window.Eggs?.found("failover");
         caption.textContent = text.steps[0];
         item.classList.add("fo-on");
@@ -41,7 +45,7 @@
     }
     if (window.matchMedia("(hover: none)").matches) item.addEventListener("click", () => item.classList.contains("fo-on") ? stop() : play());
     else {
-        item.addEventListener("pointerenter", () => { stop(); timers.push(setTimeout(play, 150)); });   // ignores a mouse just passing by
+        item.addEventListener("pointerenter", () => timers.push(setTimeout(play, 150)));   // ignores a mouse just passing by
         item.addEventListener("pointerleave", stop);
     }
     window.Eggs?.hint({ egg: "failover", target: icon, side: "above", text: text.hint });

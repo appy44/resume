@@ -2,6 +2,11 @@
   "heading": "What I design",
   "items": [
     {
+      "icon": "server",
+      "title": "Distributed systems",
+      "text": "Scalable, resilient, independently deployable services that work as one unified system."
+    },
+    {
       "icon": "cloud",
       "title": "Cross-account AWS infrastructure",
       "text": "Systems that work across several AWS accounts, with multi-region failover."
@@ -9,7 +14,7 @@
     {
       "icon": "cubes",
       "title": "Conditional infrastructure",
-      "text": "Code that provisions only what each environment needs, which fixed drift between shared and private AWS environments."
+      "text": "Code that provisions only what each environment needs, with no drift between them."
     },
     {
       "icon": "sitemap",
@@ -20,6 +25,11 @@
       "icon": "heartbeat",
       "title": "Early failure detection",
       "text": "Synthetic monitoring and alerts that find problems before users report them."
+    },
+    {
+      "icon": "magic",
+      "title": "AI-assisted engineering",
+      "text": "AI skills that cut modernisation effort by 70 to 80%, with quality output and fewer tokens."
     }
   ]
 }

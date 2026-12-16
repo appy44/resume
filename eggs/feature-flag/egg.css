@@ -1,12 +1,11 @@
-.flag { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; margin-top: 12px; padding: 4px 14px 4px 6px; border: 1px dashed currentColor; border-radius: 22px; background: none; color: inherit; font-family: ui-monospace, Consolas, monospace; font-size: 14px; cursor: pointer; }
-.flag span { color: inherit; white-space: nowrap; }
-@media (max-width: 420px) { .flag { gap: 7px; padding-right: 10px; font-size: 12px; } }
-.flag-track { position: relative; flex: none; width: 40px; height: 22px; border-radius: 11px; background: #77838f; transition: background .25s ease; }
-.flag-track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .25s ease; }
-.flag-state { font-weight: 700; }
+.flag { display: inline-flex; align-items: center; gap: 7px; min-height: 24px; padding: 0; border: 0; background: none; color: #b3224f; font: inherit; font-weight: 600; line-height: 1.2; vertical-align: middle; cursor: pointer; }
+[data-theme=night] .flag { color: #ff7fa8; }
+.flag span { color: inherit; }
+.flag-track { position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; background: #77838f; transition: background .25s ease; }
+.flag-track::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .25s ease; }
 .flag[aria-checked=true] .flag-track { background: #1f9d57; }
-.flag[aria-checked=true] .flag-track::after { transform: translateX(18px); }
-.flag-note { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; }
+.flag[aria-checked=true] .flag-track::after { transform: translateX(14px); }
+.flag-on .flag { color: #4fd1c5; text-align: left; }
 
 /* the new look of the card */
 .job-panel { transition: background-color .35s ease, color .35s ease; }

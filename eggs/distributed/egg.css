@@ -1,0 +1,31 @@
+.ds-item { position: relative; }
+/* same soft change as the Platform SDKs item: the icon stays, the text drifts away and the picture fades in */
+.ds-item > * { transition: opacity .35s ease-in-out, transform .4s ease-in-out, filter .35s ease-in-out; }
+.ds-on > h3, .ds-on > p { opacity: 0; transform: translateY(-10px); filter: blur(5px); }
+.ds-item > .ds-scene { position: absolute; left: 60px; right: 0; top: 0; opacity: 0; transform: translateY(12px); filter: blur(6px); pointer-events: none; }
+.ds-on > .ds-scene { opacity: 1; transform: none; filter: none; }
+.ds-on > i { animation: ds-float 1.6s ease-in-out infinite alternate; }
+@keyframes ds-float { to { transform: translateY(-5px); } }
+@media (max-width: 480px) { .ds-scene text { font-size: 17px !important; } }
+.ds-scene svg { display: block; width: 100%; max-width: 430px; height: auto; }
+.ds-scene text { fill: #fff; font-size: 14px; font-weight: 600; text-anchor: middle; }
+.ds-user { fill: #34516e; }
+.ds-system { fill: #1b7a45; fill-opacity: 0; stroke: currentColor; stroke-opacity: .25; stroke-width: 1.5; stroke-dasharray: 4 5; }
+.ds-link { stroke: currentColor; stroke-width: 1.5; opacity: .22; }
+.ds-node { fill: #8494a5; }
+.ds-ring { fill: none; stroke: #1f9d57; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ds-dot { opacity: 0; offset-rotate: 0deg; }
+.ds-ask { fill: #d6336c; }
+[data-theme=night] .ds-ask { fill: #ff7fa8; }
+.ds-answer { fill: #1f9d57; }
+/* every delay is set in egg.js, so the steps follow each other */
+.ds-play .ds-dot { animation: ds-go cubic-bezier(.45, .05, .55, .95) forwards; }
+.ds-play .ds-node { animation: ds-lit .3s ease forwards; }
+.ds-play .ds-ring { animation: ds-combine .7s ease-out; }
+.ds-play .ds-user { animation: ds-happy .35s ease forwards; }
+.ds-play .ds-system { animation: ds-one .5s ease forwards; }
+@keyframes ds-go { 0% { offset-distance: 0%; opacity: 0; } 18%, 82% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes ds-lit { to { fill: #1f9d57; } }
+@keyframes ds-combine { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(2.1); } }
+@keyframes ds-happy { to { fill: #1b7a45; } }
+@keyframes ds-one { to { fill-opacity: .16; stroke: #1b7a45; stroke-opacity: 1; stroke-dasharray: none; } }

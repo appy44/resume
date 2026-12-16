@@ -65,10 +65,12 @@
 <section id="architecture">
     <h2>What I design</h2>
     <div class="focus">
+        <div><i class="fa fa-server" aria-hidden="true"></i><h3>Distributed systems</h3><p>Scalable, resilient, independently deployable services that work as one unified system.</p></div>
         <div><i class="fa fa-cloud" aria-hidden="true"></i><h3>Cross-account AWS infrastructure</h3><p>Systems that work across several AWS accounts, with multi-region failover.</p></div>
-        <div><i class="fa fa-cubes" aria-hidden="true"></i><h3>Conditional infrastructure</h3><p>Code that provisions only what each environment needs, which fixed drift between shared and private AWS environments.</p></div>
+        <div><i class="fa fa-cubes" aria-hidden="true"></i><h3>Conditional infrastructure</h3><p>Code that provisions only what each environment needs, with no drift between them.</p></div>
         <div><i class="fa fa-sitemap" aria-hidden="true"></i><h3>Platform SDKs</h3><p>Reusable SDKs that give teams one simple, consistent way to use shared platform services.</p></div>
         <div><i class="fa fa-heartbeat" aria-hidden="true"></i><h3>Early failure detection</h3><p>Synthetic monitoring and alerts that find problems before users report them.</p></div>
+        <div><i class="fa fa-magic" aria-hidden="true"></i><h3>AI-assisted engineering</h3><p>AI skills that cut modernisation effort by 70 to 80%, with quality output and fewer tokens.</p></div>
     </div>
 </section>
 
@@ -341,10 +343,12 @@
 <div id="egg-toast" class="guard-toast" role="status"></div>
 <script type="application/json" id="egg-text">{"messages":{"dizzy":"😵‍💫 Easy! Even architects get dizzy.","goal":"⚽ GOOOAL! What a strike!","betaOn":"📐 Architect mode (beta) is on. Use the light/dark switch to go back.","sudoHire":"✅ Permission granted. Good choice!","console":"🕵️ You found the console. I like curious people. Say hi: mayursontale@gmail.com"},"hints":{"show":true,"name":"Psst... hover over my name 👀","nameOnPhone":"Psst... tap my name 👀","keepBeta":"👈 Click to stay in beta","tryBeta":"👈 Click to try beta","portrait":"My eyes follow you. Poke me!","skills":"Developer? Type: sudo hire","hobbies":"Try these cards 👇"}}</script>
 <script src="js/easter-eggs.js"></script>
+<link rel="stylesheet" href="eggs/distributed/egg.css">
+<script src="eggs/distributed/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Distributed systems&quot;,&quot;hint&quot;:&quot;&quot;,&quot;user&quot;:&quot;User&quot;}"></script>
 <link rel="stylesheet" href="eggs/failover/egg.css">
 <script src="eggs/failover/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Cross-account AWS infrastructure&quot;,&quot;hint&quot;:&quot;Take down a region 👀&quot;,&quot;from&quot;:&quot;Account A&quot;,&quot;regions&quot;:[&quot;Region 1&quot;,&quot;Region 2&quot;],&quot;steps&quot;:[&quot;Account A talks to account B&quot;,&quot;Region 1 is down...&quot;,&quot;Traffic moved. Nobody noticed.&quot;]}"></script>
 <link rel="stylesheet" href="eggs/feature-flag/egg.css">
-<script src="eggs/feature-flag/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Principal Financial Group&quot;,&quot;flag&quot;:&quot;new-card-design&quot;,&quot;on&quot;:&quot;on&quot;,&quot;off&quot;:&quot;off&quot;,&quot;note&quot;:&quot;Changed live. No redeploy needed.&quot;}"></script>
+<script src="eggs/feature-flag/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Principal Financial Group&quot;,&quot;afterPoint&quot;:&quot;feature flag&quot;,&quot;off&quot;:&quot;Try one&quot;,&quot;on&quot;:&quot;No redeploy&quot;}"></script>
 <link rel="stylesheet" href="eggs/incident/egg.css">
 <script src="eggs/incident/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Early failure detection&quot;,&quot;hint&quot;:&quot;Something breaks here 👀&quot;,&quot;title&quot;:&quot;Monitoring&quot;,&quot;steps&quot;:[&quot;🔴 demo-service is down&quot;,&quot;🟡 Synthetic check caught it, rolling back&quot;,&quot;🟢 Fixed. No user noticed.&quot;]}"></script>
 <link rel="stylesheet" href="eggs/sdk-ghost/egg.css">
