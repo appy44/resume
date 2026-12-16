@@ -31,9 +31,9 @@ p, li { line-height: 1.6; }
 
 /* Experience. Same HTML for every screen:
    wide screens = pipeline with one card below, phones = vertical timeline you tap open. */
-.exp-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.exp-head h2 { margin: 0; }
-#jobs-all { flex: none; white-space: nowrap; }
+.exp-head, .skills-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.exp-head h2, .skills-head h2 { margin: 0; }
+#jobs-all, #skills-copy { flex: none; white-space: nowrap; }
 .job-tab { font: inherit; color: var(--text-color); background: none; border: 0; cursor: pointer; }
 .job-tab span, .job-tab strong { display: block; line-height: 1.4; }
 .job-tab .fa-building { display: flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; border: 3px solid #d6336c; background: var(--content-bg); color: #d6336c; transition: background .25s, color .25s, transform .25s; }
@@ -221,3 +221,8 @@ body:has(#guard-toast) a[href^="mailto:"] { -webkit-user-select: text; user-sele
 [data-theme=night] .tagline .shine { --glow: #ffc933; --edge: #ffdc80; }
 [data-egg=blueprint] .tagline .shine { --glow: #5cc4ff; --edge: #9fdcff; }
 @keyframes shine-travel { 0%, 8% { background-position: 100% 0; } 62%, 100% { background-position: 0 0; } }
+
+/* ---------- Click a skill to copy it ---------- */
+.skill-chip { cursor: pointer; }
+#skills .skill-chip.copied, #skills-copy.copied { background: #1b7a45; border-color: #1b7a45; color: #fff; }
+.copy-toast { background: #1b7a45; }

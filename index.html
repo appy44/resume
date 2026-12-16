@@ -87,7 +87,6 @@
 
 <section id="experience">
     <div class="exp-head"><h2>Experience</h2><button type="button" class="cv-btn" id="jobs-all" aria-pressed="false">Show all</button></div>
-    <p class="exp-intro">Latest first. Pick a job to see what I did there.</p>
     <div class="career" style="--jobs: 6">
         <div class="job open current">
             <button type="button" class="job-tab" id="job-tab-6" aria-controls="job-6" aria-expanded="true">
@@ -233,47 +232,47 @@
 </section>
 
 <section id="skills">
-    <h2>Skills</h2>
+    <div class="skills-head"><h2>Skills</h2><button type="button" class="cv-btn" id="skills-copy" data-copied="✅ Copied: {skill}" data-copied-all="✅ All skills copied" data-copied-text="✅ Copied">Copy all</button></div>
     <h3 class="skill-group">Architecture</h3>
     <div class="skills">
-        <span class="skill-chip" data-tone="click">System design</span>
-        <span class="skill-chip" data-tone="click">Distributed systems</span>
-        <span class="skill-chip" data-tone="click">Microservices</span>
-        <span class="skill-chip" data-tone="click">Event-driven systems</span>
-        <span class="skill-chip" data-tone="click">Platform engineering</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">System design</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Distributed systems</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Microservices</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Event-driven systems</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Platform engineering</span>
     </div>
     <h3 class="skill-group">Backend</h3>
     <div class="skills">
-        <span class="skill-chip" data-tone="click">Java</span>
-        <span class="skill-chip" data-tone="click">Spring Boot</span>
-        <span class="skill-chip" data-tone="click">Node.js</span>
-        <span class="skill-chip" data-tone="click">Python</span>
-        <span class="skill-chip" data-tone="click">REST APIs</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Java</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Spring Boot</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Node.js</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Python</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">REST APIs</span>
     </div>
     <h3 class="skill-group">Frontend</h3>
     <div class="skills">
-        <span class="skill-chip" data-tone="click">Angular</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Angular</span>
     </div>
     <h3 class="skill-group">AWS</h3>
     <div class="skills">
-        <span class="skill-chip" data-tone="click">Lambda</span>
-        <span class="skill-chip" data-tone="click">API Gateway</span>
-        <span class="skill-chip" data-tone="click">DynamoDB</span>
-        <span class="skill-chip" data-tone="click">S3</span>
-        <span class="skill-chip" data-tone="click">SQS and SNS</span>
-        <span class="skill-chip" data-tone="click">EventBridge</span>
-        <span class="skill-chip" data-tone="click">Step Functions</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Lambda</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">API Gateway</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">DynamoDB</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">S3</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">SQS and SNS</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">EventBridge</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Step Functions</span>
     </div>
     <h3 class="skill-group">Infrastructure and databases</h3>
     <div class="skills">
-        <span class="skill-chip" data-tone="click">Terraform</span>
-        <span class="skill-chip" data-tone="click">AWS CDK</span>
-        <span class="skill-chip" data-tone="click">CloudFormation</span>
-        <span class="skill-chip" data-tone="click">Jenkins</span>
-        <span class="skill-chip" data-tone="click">GitHub Actions</span>
-        <span class="skill-chip" data-tone="click">MySQL</span>
-        <span class="skill-chip" data-tone="click">SQL Server</span>
-        <span class="skill-chip" data-tone="click">Oracle</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Terraform</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">AWS CDK</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">CloudFormation</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Jenkins</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">GitHub Actions</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">MySQL</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">SQL Server</span>
+        <span class="skill-chip" data-tone="click" role="button" tabindex="0" title="Click to copy">Oracle</span>
     </div>
 </section>
 
@@ -336,6 +335,7 @@
 <script src="js/experience.js"></script>
 <script src="js/particles.js"></script>
 <script src="js/skill-sound.js"></script>
+<script src="js/copy-skills.js"></script>
 <script src="js/hobbies.js"></script>
 <script src="js/animated-cursor.js"></script>
 <!-- Copy protection -->

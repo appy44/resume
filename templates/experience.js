@@ -30,8 +30,8 @@ ${j.points.map((x) => `                        <li>${esc(x)}</li>`).join("\n")}
     };
     return `<section id="experience">
     <div class="exp-head"><h2>${esc(d.heading)}</h2><button type="button" class="cv-btn" id="jobs-all" aria-pressed="false">Show all</button></div>
-    <p class="exp-intro">${esc(d.intro)}</p>
-    <div class="career" style="--jobs: ${d.jobs.length}">
+${d.intro ? `    <p class="exp-intro">${esc(d.intro)}</p>
+` : ""}    <div class="career" style="--jobs: ${d.jobs.length}">
 ${d.jobs.map(job).join("\n")}
     </div>
 </section>`;
