@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "messages": {
+    "dizzy": "😵‍💫 Easy! Even architects get dizzy.",
+    "goal": "⚽ GOOOAL! What a strike!",
+    "betaOn": "📐 Architect mode (beta) is on. Use the light/dark switch to go back.",
+    "sudoHire": "✅ Permission granted. Good choice!",
+    "console": "🕵️ You found the console. I like curious people. Say hi: {{email}}"
+  },
+  "hints": {
+    "show": true,
+    "name": "Psst... hover over my name 👀",
+    "nameOnPhone": "Psst... tap my name 👀",
+    "keepBeta": "👈 Click to stay in beta",
+    "portrait": "My eyes follow you. Poke me!",
+    "skills": "Developer? Type: sudo hire",
+    "footer": "Football fan? Kick here ⚽"
+  }
+}
