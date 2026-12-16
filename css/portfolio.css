@@ -217,7 +217,7 @@ body:has(#guard-toast) a[href^="mailto:"] { -webkit-user-select: text; user-sele
 }
 
 /* ---------- A light that travels through one hero line ("shineLine" in content/hero.json, 0 = none) ---------- */
-.tagline .shine { --glow: #ff2e74; --edge: #d6336c; width: fit-content; margin-top: 4px; font-size: 1.1em; color: transparent; background: linear-gradient(100deg, var(--text-color) 41%, var(--edge) 46%, var(--glow) 50%, var(--edge) 54%, var(--text-color) 59%) 100% 0 / 260% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: shine-travel 5s ease-in-out infinite; }
+.tagline .shine { --glow: #ff2e74; --edge: #d6336c; width: fit-content; color: transparent; background: linear-gradient(100deg, var(--text-color) 41%, var(--edge) 46%, var(--glow) 50%, var(--edge) 54%, var(--text-color) 59%) 100% 0 / 260% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: shine-travel 5s ease-in-out infinite; }
 [data-theme=night] .tagline .shine { --glow: #ffc933; --edge: #ffdc80; }
 [data-egg=blueprint] .tagline .shine { --glow: #5cc4ff; --edge: #9fdcff; }
 @keyframes shine-travel { 0%, 8% { background-position: 100% 0; } 62%, 100% { background-position: 0 0; } }
