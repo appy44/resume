@@ -132,3 +132,47 @@ footer a { display: inline-block; padding: 8px 0; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (max-width: 420px) { section { padding: 24px 18px; } }
 @media print { .career { display: block !important; } .job-panel { display: block !important; } .job-facts * { display: revert !important; } .job-tab, .theme-toggle, #particles-bg, #jobs-all { display: none !important; } }
+
+/* ---------- Hero title teaser: colour ripples through the title; hover flips it to the teaser ---------- */
+.role-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.role-bar { color: #c92a5b; }
+@media (max-width: 380px) { .hero-text .role-tease { font-size: 16px; } }
+@media (prefers-reduced-motion: no-preference) {
+    .role-tease { display: grid; width: fit-content; }
+    .role-tease .role { grid-area: 1 / 1; }
+    .role-tease .role-bar { display: none; }
+    .role-tease .word { display: inline-block; white-space: nowrap; }
+    .role-tease .ch { display: inline-block; }
+    .role-tease .role-next .ch { color: #c92a5b; }
+    [data-theme=night] .role-tease .role-next .ch { color: #ff7fa8; }
+}
+/* mouse: the ripple runs every 4s, and hovering glides the whole line over to the teaser */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .role-tease .role-now .ch { animation: letter-ripple 4s calc(var(--i) * 40ms) infinite both; }
+    .role-tease .role { transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .4s ease; will-change: transform, opacity; }
+    .role-tease .role-next, .role-tease:hover .role-now { opacity: 0; }
+    .role-tease .role-next { transform: translateY(10px); }
+    .role-tease:hover .role-now { transform: translateY(-10px); }
+    .role-tease:hover .role-next { transform: none; opacity: 1; }
+}
+/* touch screens have no hover, so there the line ripples and glides over by itself */
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+    .role-tease .role-now .ch { animation: letter-ripple 4s calc(var(--i) * 40ms) infinite both; }
+    .role-tease .role-now { animation: line-now 12s infinite both; }
+    .role-tease .role-next { animation: line-next 12s infinite both; }
+}
+@keyframes line-now {
+    0%, 60% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
+    65%, 85% { transform: translateY(-10px); opacity: 0; animation-timing-function: ease-in-out; }
+    90%, 100% { transform: none; opacity: 1; }
+}
+@keyframes line-next {
+    0%, 60% { transform: translateY(10px); opacity: 0; animation-timing-function: ease-in-out; }
+    65%, 85% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
+    90%, 100% { transform: translateY(10px); opacity: 0; }
+}
+@keyframes letter-ripple {
+    0%, 22% { color: inherit; transform: none; animation-timing-function: ease-in-out; }
+    33% { color: #e0386d; transform: translateY(-4px); animation-timing-function: ease-in-out; }
+    46%, 100% { color: inherit; transform: none; }
+}

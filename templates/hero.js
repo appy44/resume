@@ -1,9 +1,18 @@
 module.exports = (d, { site, esc }) => {
     const bars = (s) => esc(s).replace(/\|/g, '<span class="test-line">|</span>');   // pink dividers
+    // With a "titleTeaser": colour ripples through the title, and hovering glides it to the teaser (touch screens switch by themselves).
+    // Each letter gets its position (--i) so the CSS can move them one after another.
+    const letters = (text) => {
+        let i = 0;
+        return text.split(" ").map((word) => `<span class="word">${[...word].map((c) => `<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join("")}</span>`).join(" ");
+    };
+    const title = d.titleTeaser
+        ? `<p class="subtitle role-tease"><span class="role-read">${esc(d.title)} | ${esc(d.titleTeaser)}</span><span class="role role-now" aria-hidden="true">${letters(d.title)}</span><span class="role-bar" aria-hidden="true"> | </span><span class="role role-next" aria-hidden="true">${letters(d.titleTeaser)}</span></p>`
+        : `<p class="subtitle">${bars(d.title)}</p>`;
     return `<section class="hero-card">
     <div class="hero-content">
         <div class="hero-text">
-            <p class="subtitle">${bars(d.title)}</p>
+            ${title}
             <h1>${esc(d.greeting)} <span class="highlight">${esc(site.name)}</span></h1>
             <div class="tagline">
 ${d.lines.map((x) => `                <p>${bars(x)}</p>`).join("\n")}
