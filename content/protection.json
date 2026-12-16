@@ -5,9 +5,9 @@
     "copy": ["✋ Nice try! This content is not for copying.", "😄 Like it? Hire the person who built it."],
     "image": ["🖼️ That picture stays here."],
     "save": ["💾 No need to save it. It is always online."],
-    "print": ["🖨️ Please use the Download CV button instead."],
+    "print": ["🖨️ This page is not for printing."],
     "devtools": ["🕵️ Hello Detective! Developer tools are off-limits 😅"]
   },
   "clipboardText": "© {{name}} | {{url}}",
-  "printedPage": "This page is not for printing. Please download my CV at {{url}}"
+  "printedPage": "This page is not for printing. Please visit {{url}}"
 }

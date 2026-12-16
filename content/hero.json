@@ -9,7 +9,7 @@
   ],
   "shineLine": 3,
   "hireButton": "Hire Me",
-  "cvButton": "Download CV",
+  "cvButton": "",
   "image": "images/developer-profile.webp",
   "imageDescription": "Cartoon portrait of Mayur"
 }

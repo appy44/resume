@@ -19,8 +19,7 @@ ${d.lines.map((x, i) => `                <p${i + 1 === d.shineLine ? ' class="sh
             </div>
             <div class="hero-actions">
                 <button class="hire-btn hm-trigger" type="button" onclick="HM.open()">${esc(d.hireButton)}</button>
-                <a class="cv-btn" href="${esc(site.cv)}" download>${esc(d.cvButton)}</a>
-            </div>
+${d.cvButton ? `                <a class="cv-btn" href="${esc(site.cv)}" download>${esc(d.cvButton)}</a>\n` : ""}            </div>
             <div class="social-icons">
                 <div class="icon-wrapper">
                     <a href="${esc(site.linkedin)}" class="neon-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
