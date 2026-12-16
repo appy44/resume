@@ -1,8 +1,9 @@
 // Easter eggs. Messages, hints and the on/off switch are in content/easter-eggs.json.
-//   Hover the name or title ......... previews architect mode (beta), leaving ends it
+//   Hover the name .................. previews architect mode (beta), leaving ends it
+//   Hover the title ................. only the words change to the teaser (css/portfolio.css)
 //   Click the title or name ......... keeps beta on; the light/dark switch, Esc or another click ends it
 //   Click the portrait .............. eyes roll
-//   Click the footer, type "goal" ... football
+//   Type "goal" ..................... football
 //   Type "sudo hire" ................ opens the Hire Me popup
 // Small hints pop up next to these, one at a time, once per visit, and not for things already found.
 (function () {
@@ -11,9 +12,8 @@
     const root = document.documentElement;
     const toast = $$("#egg-toast"), bubble = $$("#egg-hint"), themeSwitch = $$("#mode-toggle");
     const title = $$(".hero-text .subtitle"), heading = $$(".hero-text h1"), name = $$(".hero-text .highlight");
-    const face = $$(".googly-wrapper"), footer = $$("footer");
+    const face = $$(".googly-wrapper");
     const touch = window.matchMedia("(hover: none)").matches;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const load = (store, key) => { try { return JSON.parse(store().getItem(key)); } catch (e) { return null; } };
     const save = (store, key, value) => { try { store().setItem(key, JSON.stringify(value)); } catch (e) {} };
     const visit = () => sessionStorage, always = () => localStorage;
@@ -84,7 +84,10 @@
     for (const part of [title, name]) {
         part.addEventListener("pointerenter", (e) => {
             if (e.pointerType !== "mouse" || kept || isOn()) return;
-            inTimer = setTimeout(() => { betaOn(); find("name"); showHint(hints.keepBeta, title, "right"); }, 140);   // ignores a mouse just passing by
+            inTimer = setTimeout(() => {   // ignores a mouse just passing by
+                if (part === title) return showHint(hints.tryBeta, title, "right");   // the title only changes its words
+                betaOn(); find("name"); showHint(hints.keepBeta, title, "right");
+            }, 140);
         });
         part.addEventListener("pointerleave", () => clearTimeout(inTimer));
         part.addEventListener("click", () => kept ? betaOff() : keepBeta());
@@ -108,24 +111,9 @@
 
     /* ---- football ---- */
     function goal() {
-        hideHint(); find("footer");
         say(messages.goal);
-        if (calm.matches || $$(".egg-ball")) return;
-        const ball = document.createElement("div");
-        ball.className = "egg-ball";
-        ball.textContent = "⚽";
-        ball.setAttribute("aria-hidden", "true");
-        document.body.append(ball);
-        const end = window.innerWidth + 80;
-        const high = Math.min(window.innerHeight * 0.45, 320);
-        const at = (x, y, offset, easing) => ({ transform: `translate(${end * x}px, ${-high * y}px) rotate(${1080 * x}deg)`, offset, easing });
-        ball.animate([
-            at(0, 0, 0, "ease-out"), at(.22, 1, .22, "ease-in"), at(.44, 0, .44, "ease-out"),
-            at(.58, .5, .58, "ease-in"), at(.72, 0, .72, "ease-out"), at(.81, .2, .81, "ease-in"),
-            at(.9, 0, .9, "linear"), at(1, 0, 1)
-        ], { duration: 2600 }).onfinish = () => ball.remove();
+        window.kickBall?.();   // from js/hobbies.js
     }
-    footer.addEventListener("click", (e) => { if (!e.target.closest("a, button")) goal(); });
 
     /* ---- typed words ---- */
     let typed = "";
@@ -142,13 +130,15 @@
         }
     });
 
+    $$("#hobbies")?.addEventListener("pointerover", (e) => { if (e.target.closest(".hobby")) { find("hobbies"); if (hintTarget === $$("#hobbies h2")) hideHint(); } });
+
     /* ---- hints while browsing: one at a time, with a pause between them ---- */
     const shown = load(visit, "egg-hints") || [];
     const tips = [
         { egg: "name", target: name, side: "below", text: touch ? hints.nameOnPhone : hints.name },
         { egg: "portrait", target: face, side: "below", text: hints.portrait },
         { egg: "skills", target: $$("#skills h2"), side: "right", text: touch ? "" : hints.skills },   // typing needs a keyboard
-        { egg: "footer", target: footer, side: "above", text: hints.footer }
+        { egg: "hobbies", target: $$("#hobbies h2"), side: "right", text: hints.hobbies }
     ].filter((tip) => tip.target && tip.text && !shown.includes(tip.egg) && !found.includes(tip.egg));
     const inView = (el) => { const r = el.getBoundingClientRect(); const middle = r.top + r.height / 2; return r.top > 60 && middle < window.innerHeight - 30; };
     if (hints.show && tips.length) {

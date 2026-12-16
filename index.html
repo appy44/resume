@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="css/skills.css">
     <link rel="stylesheet" href="css/animated-cursor.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/hobbies.css">
     <!-- All 2026 additions live in this one file, loaded last -->
     <link rel="stylesheet" href="css/portfolio.css">
 </head>
@@ -281,11 +282,35 @@
         <div class="degree"><i class="fa fa-code" aria-hidden="true"></i><div><h3>Bachelor of Computer Science</h3><p>Undergraduate degree</p></div></div>
     </div>
 </section>
+
+<section id="hobbies">
+    <h2>Outside Work</h2>
+    <div class="hobbies">
+        <button type="button" class="hobby hobby-football" data-effect="football">
+            <span class="scene" aria-hidden="true"><span class="net"></span><i class="fa fa-futbol-o ball"></i></span>
+            <i class="fa fa-futbol-o hobby-icon" aria-hidden="true"></i>
+            <span class="hobby-name">Football</span>
+            <span class="hobby-note">GOOOAL!</span>
+        </button>
+        <button type="button" class="hobby hobby-games" data-effect="games">
+            <span class="scene" aria-hidden="true"><span class="sun"></span><span class="stars">★★★★★</span><span class="palm">🌴</span><span class="palm right">🌴</span><span class="street"></span></span>
+            <i class="fa fa-gamepad hobby-icon" aria-hidden="true"></i>
+            <span class="hobby-name">Computer games</span>
+            <span class="hobby-note">Now playing: GTA VI</span>
+        </button>
+        <button type="button" class="hobby hobby-ride" data-effect="ride">
+            <span class="scene" aria-hidden="true"><span class="places">🏔️<b></b>🌲<b></b>🏖️<b></b>🌉<b></b>🏕️<b></b>🏔️<b></b>🌲<b></b>🏖️<b></b>🌉<b></b>🏕️<b></b></span><span class="road"></span><i class="fa fa-motorcycle bike"></i></span>
+            <i class="fa fa-motorcycle hobby-icon" aria-hidden="true"></i>
+            <span class="hobby-name">Bikes and travel</span>
+            <span class="hobby-note">Next stop: somewhere new</span>
+        </button>
+    </div>
+</section>
 </main>
 
 <footer>
     <p><a href="mailto:mayursontale@gmail.com">mayursontale@gmail.com</a></p>
-    <p>I speak English, Hindi and Marathi. Outside work: football, bikes and computer games.</p>
+    <p>I speak English, Hindi and Marathi.</p>
 </footer>
 
 <!-- Hire Me modal -->
@@ -304,6 +329,7 @@
 <script src="js/experience.js"></script>
 <script src="js/particles.js"></script>
 <script src="js/skill-sound.js"></script>
+<script src="js/hobbies.js"></script>
 <script src="js/animated-cursor.js"></script>
 <!-- Copy protection -->
 <div id="guard-toast" class="guard-toast" role="status"></div>
@@ -313,7 +339,7 @@
 <!-- Easter eggs -->
 <div id="egg-hint" class="egg-hint" aria-hidden="true"></div>
 <div id="egg-toast" class="guard-toast" role="status"></div>
-<script type="application/json" id="egg-text">{"messages":{"dizzy":"😵‍💫 Easy! Even architects get dizzy.","goal":"⚽ GOOOAL! What a strike!","betaOn":"📐 Architect mode (beta) is on. Use the light/dark switch to go back.","sudoHire":"✅ Permission granted. Good choice!","console":"🕵️ You found the console. I like curious people. Say hi: mayursontale@gmail.com"},"hints":{"show":true,"name":"Psst... hover over my name 👀","nameOnPhone":"Psst... tap my name 👀","keepBeta":"👈 Click to stay in beta","portrait":"My eyes follow you. Poke me!","skills":"Developer? Type: sudo hire","footer":"Football fan? Kick here ⚽"}}</script>
+<script type="application/json" id="egg-text">{"messages":{"dizzy":"😵‍💫 Easy! Even architects get dizzy.","goal":"⚽ GOOOAL! What a strike!","betaOn":"📐 Architect mode (beta) is on. Use the light/dark switch to go back.","sudoHire":"✅ Permission granted. Good choice!","console":"🕵️ You found the console. I like curious people. Say hi: mayursontale@gmail.com"},"hints":{"show":true,"name":"Psst... hover over my name 👀","nameOnPhone":"Psst... tap my name 👀","keepBeta":"👈 Click to stay in beta","tryBeta":"👈 Click to try beta","portrait":"My eyes follow you. Poke me!","skills":"Developer? Type: sudo hire","hobbies":"Try these cards 👇"}}</script>
 <script src="js/easter-eggs.js"></script>
 </body>
 </html>

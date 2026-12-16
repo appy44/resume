@@ -1,0 +1,8 @@
+{
+  "heading": "Outside Work",
+  "hobbies": [
+    { "effect": "football", "icon": "futbol-o", "name": "Football", "onHover": "GOOOAL!" },
+    { "effect": "games", "icon": "gamepad", "name": "Computer games", "onHover": "Now playing: GTA VI" },
+    { "effect": "ride", "icon": "motorcycle", "name": "Bikes and travel", "onHover": "Next stop: somewhere new" }
+  ]
+}
