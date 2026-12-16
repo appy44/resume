@@ -6,12 +6,23 @@ const path = require("path");
 const root = __dirname;
 const at = (...p) => path.join(root, ...p);
 
-function readContent(name) {
-    const file = at("content", name + ".json");
+function readJson(label) {
+    const file = at(...label.split("/"));
     if (!fs.existsSync(file)) return {};
     let text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
     try { return JSON.parse(text); }
-    catch (e) { throw new Error(`content/${name}.json has a mistake, often a missing comma or quote.\n  ${e.message}`); }
+    catch (e) { throw new Error(`${label} has a mistake, often a missing comma or quote.\n  ${e.message}`); }
+}
+
+const readContent = (name) => readJson(`content/${name}.json`);
+
+// every folder in eggs/ that is switched on
+function readEggs(site) {
+    if (!fs.existsSync(at("eggs"))) return [];
+    return fs.readdirSync(at("eggs")).filter((name) => fs.existsSync(at("eggs", name, "egg.js"))).map((name) => {
+        const { enabled, ...settings } = fill(readJson(`eggs/${name}/settings.json`), site);
+        return { name, enabled, settings, css: fs.existsSync(at("eggs", name, "egg.css")) };
+    }).filter((egg) => egg.enabled);
 }
 
 // make text safe for HTML
@@ -30,8 +41,8 @@ function render(name, site) {
     if (!fs.existsSync(file) && !fs.existsSync(at("content", name + ".json"))) throw new Error(`Section "${name}" is listed in content/site.json, but content/${name}.json does not exist.`);
     const template = fs.existsSync(file) ? file : at("templates", "simple.js");   // new sections use the simple layout
     delete require.cache[require.resolve(template)];
-    try { return require(template)(fill(readContent(name), site), { site, esc, name }); }
-    catch (e) { throw new Error(/^content\//.test(e.message) ? e.message : `Could not build the "${name}" section. Check content/${name}.json.\n  ${e.message}`); }
+    try { return require(template)(fill(readContent(name), site), { site, esc, name, eggs: name === "easter-eggs" ? readEggs(site) : [] }); }
+    catch (e) { throw new Error(/^(content|eggs)\//.test(e.message) ? e.message : `Could not build the "${name}" section. Check content/${name}.json.\n  ${e.message}`); }
 }
 
 function build() {
@@ -58,6 +69,6 @@ function run() {
 const ok = run();
 if (process.argv.includes("--watch")) {
     let timer;
-    for (const dir of ["content", "templates"]) fs.watch(at(dir), () => { clearTimeout(timer); timer = setTimeout(run, 150); });
-    console.log("Watching content/ and templates/. Press Ctrl + C to stop.");
+    for (const dir of ["content", "templates", "eggs"]) if (fs.existsSync(at(dir))) fs.watch(at(dir), { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(run, 150); });
+    console.log("Watching content/, templates/ and eggs/. Press Ctrl + C to stop.");
 } else if (!ok) process.exit(1);

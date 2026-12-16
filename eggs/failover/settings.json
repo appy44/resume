@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "attachTo": "Cross-account AWS infrastructure",
+  "hint": "Take down a region 👀",
+  "from": "Account A",
+  "regions": ["Region 1", "Region 2"],
+  "steps": [
+    "Account A talks to account B",
+    "Region 1 is down...",
+    "Traffic moved. Nobody noticed."
+  ]
+}

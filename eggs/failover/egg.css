@@ -1,0 +1,25 @@
+.fo-item { position: relative; }
+.fo-item > * { transition: opacity .35s ease; }
+.fo-on > :not(.fo-scene) { opacity: 0; }
+.fo-scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; pointer-events: none; }
+.fo-on > .fo-scene { opacity: 1; visibility: visible; }
+.fo-scene svg { display: block; width: 100%; max-width: 350px; height: auto; }
+.fo-scene p { margin: 2px 0 0; font-weight: 600; line-height: 1.35; }
+.fo-scene text { fill: #fff; font-size: 14px; font-weight: 600; text-anchor: middle; }
+.fo-box { fill: #34516e; transition: fill .35s ease; }
+.fo-r1 { fill: #1b7a45; }
+.fo-line { fill: none; stroke: currentColor; stroke-width: 2; opacity: .45; transition: opacity .35s ease; }
+.fo-line2 { stroke-dasharray: 4 5; opacity: .25; }
+.fo-dot { fill: #d6336c; offset-rotate: 0deg; }
+.fo-on .fo-dot { animation: fo-go 1.5s linear infinite; }
+.fo-one .fo-dot { offset-path: path("M92 36 C160 36 190 17 262 17"); }
+.fo-two .fo-dot { offset-path: path("M92 36 C160 36 190 55 262 55"); }
+.fo-one, .fo-two { transition: opacity .3s ease; }
+.fo-two, .fo-down .fo-one { opacity: 0; }
+.fo-down .fo-r1 { fill: #c62828; }
+.fo-down .fo-line1 { opacity: .12; }
+.fo-moved .fo-two { opacity: 1; }
+.fo-moved .fo-r2 { fill: #1b7a45; }
+.fo-moved .fo-line2 { opacity: .45; stroke-dasharray: none; }
+[data-theme=night] .fo-dot { fill: #ff7fa8; }
+@keyframes fo-go { from { offset-distance: 0%; } to { offset-distance: 100%; } }

@@ -44,7 +44,6 @@ p, li { line-height: 1.6; }
 .job-work li::marker { color: #d6336c; }
 .pills, .job-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { border: 1px solid currentColor; border-radius: 20px; padding: 2px 12px; font-size: .92em; }
-.pill.live { background: #1b7a45; border-color: #1b7a45; color: #fff; }
 .job-tags { margin-top: 14px; }
 .job-tags span { background: var(--content-bg); border-radius: 20px; padding: 4px 13px; font-size: .95em; }
 .job-tags .win { background: #c92a5b; color: #fff; font-weight: 600; }

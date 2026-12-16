@@ -67,7 +67,7 @@
     <div class="focus">
         <div><i class="fa fa-cloud" aria-hidden="true"></i><h3>Cross-account AWS infrastructure</h3><p>Systems that work across several AWS accounts, with multi-region failover.</p></div>
         <div><i class="fa fa-cubes" aria-hidden="true"></i><h3>Conditional infrastructure</h3><p>Code that provisions only what each environment needs, which fixed drift between shared and private AWS environments.</p></div>
-        <div><i class="fa fa-sitemap" aria-hidden="true"></i><h3>Platform SDKs and feature flags</h3><p>Shared building blocks with their own caching, so many teams can use one service without overloading it.</p></div>
+        <div><i class="fa fa-sitemap" aria-hidden="true"></i><h3>Platform SDKs</h3><p>Reusable SDKs that give teams one simple, consistent way to use shared platform services.</p></div>
         <div><i class="fa fa-heartbeat" aria-hidden="true"></i><h3>Early failure detection</h3><p>Synthetic monitoring and alerts that find problems before users report them.</p></div>
     </div>
 </section>
@@ -90,16 +90,16 @@
         <div class="job open current">
             <button type="button" class="job-tab" id="job-tab-6" aria-controls="job-6" aria-expanded="true">
                 <i class="fa fa-building" aria-hidden="true"></i>
-                <span class="tab-wide"><span class="chip">Principal</span><span class="years">2025 to now</span></span>
-                <span class="tab-phone"><strong>Lead Software Engineer</strong><span>Principal Financial Group</span><span class="years">Sep 2025 to today</span></span>
+                <span class="tab-wide"><span class="chip">Principal</span><span class="years">Since 2025</span></span>
+                <span class="tab-phone"><strong>Lead Software Engineer</strong><span>Principal Financial Group</span><span class="years">Since Sep 2025</span></span>
                 <i class="fa fa-chevron-down" aria-hidden="true"></i>
             </button>
             <article class="job-panel" id="job-6" aria-labelledby="job-tab-6">
                 <div class="job-facts">
                     <h3>Lead Software Engineer</h3>
                     <p class="job-co">Principal Financial Group</p>
-                    <p class="job-when">Sep 2025 to today</p>
-                    <p class="pills"><span class="pill">Finance</span><span class="pill">Infrastructure</span><span class="pill live">Currently working here</span></p>
+                    <p class="job-when">Since Sep 2025</p>
+                    <p class="pills"><span class="pill">Finance</span><span class="pill">Infrastructure</span></p>
                 </div>
                 <div class="job-work">
                     <ul>
@@ -341,5 +341,14 @@
 <div id="egg-toast" class="guard-toast" role="status"></div>
 <script type="application/json" id="egg-text">{"messages":{"dizzy":"😵‍💫 Easy! Even architects get dizzy.","goal":"⚽ GOOOAL! What a strike!","betaOn":"📐 Architect mode (beta) is on. Use the light/dark switch to go back.","sudoHire":"✅ Permission granted. Good choice!","console":"🕵️ You found the console. I like curious people. Say hi: mayursontale@gmail.com"},"hints":{"show":true,"name":"Psst... hover over my name 👀","nameOnPhone":"Psst... tap my name 👀","keepBeta":"👈 Click to stay in beta","tryBeta":"👈 Click to try beta","portrait":"My eyes follow you. Poke me!","skills":"Developer? Type: sudo hire","hobbies":"Try these cards 👇"}}</script>
 <script src="js/easter-eggs.js"></script>
+<link rel="stylesheet" href="eggs/failover/egg.css">
+<script src="eggs/failover/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Cross-account AWS infrastructure&quot;,&quot;hint&quot;:&quot;Take down a region 👀&quot;,&quot;from&quot;:&quot;Account A&quot;,&quot;regions&quot;:[&quot;Region 1&quot;,&quot;Region 2&quot;],&quot;steps&quot;:[&quot;Account A talks to account B&quot;,&quot;Region 1 is down...&quot;,&quot;Traffic moved. Nobody noticed.&quot;]}"></script>
+<link rel="stylesheet" href="eggs/feature-flag/egg.css">
+<script src="eggs/feature-flag/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Principal Financial Group&quot;,&quot;flag&quot;:&quot;new-card-design&quot;,&quot;on&quot;:&quot;on&quot;,&quot;off&quot;:&quot;off&quot;,&quot;note&quot;:&quot;Changed live. No redeploy needed.&quot;}"></script>
+<link rel="stylesheet" href="eggs/incident/egg.css">
+<script src="eggs/incident/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Early failure detection&quot;,&quot;hint&quot;:&quot;Something breaks here 👀&quot;,&quot;title&quot;:&quot;Monitoring&quot;,&quot;steps&quot;:[&quot;🔴 demo-service is down&quot;,&quot;🟡 Synthetic check caught it, rolling back&quot;,&quot;🟢 Fixed. No user noticed.&quot;]}"></script>
+<link rel="stylesheet" href="eggs/sdk-ghost/egg.css">
+<script src="eggs/sdk-ghost/egg.js" data-settings="{&quot;attachTo&quot;:&quot;Platform SDKs&quot;,&quot;hint&quot;:&quot;Something is haunting my SDKs 👻&quot;,&quot;next&quot;:&quot;scroll or click for next&quot;,&quot;nextOnPhone&quot;:&quot;tap for next&quot;,&quot;sdks&quot;:[{&quot;name&quot;:&quot;Caching library&quot;,&quot;does&quot;:&quot;Invalidate, refresh, polling&quot;},{&quot;name&quot;:&quot;Observability integration&quot;,&quot;does&quot;:&quot;Trace propagation, standard logging&quot;}]}"></script>
+<script src="eggs/tab-message/egg.js" data-settings="{&quot;away&quot;:&quot;👋 Come back, the build passed!&quot;,&quot;back&quot;:&quot;✅ Welcome back&quot;}"></script>
 </body>
 </html>

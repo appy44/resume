@@ -13,8 +13,8 @@
     },
     {
       "icon": "sitemap",
-      "title": "Platform SDKs and feature flags",
-      "text": "Shared building blocks with their own caching, so many teams can use one service without overloading it."
+      "title": "Platform SDKs",
+      "text": "Reusable SDKs that give teams one simple, consistent way to use shared platform services."
     },
     {
       "icon": "heartbeat",

@@ -5,6 +5,7 @@
 //   Click the portrait .............. eyes roll
 //   Type "goal" ..................... football
 //   Type "sudo hire" ................ opens the Hire Me popup
+// More eggs live in their own folders in eggs/. They use window.Eggs.hint() and window.Eggs.found() from this file.
 // Small hints pop up next to these, one at a time, once per visit, and not for things already found.
 (function () {
     const { messages, hints } = JSON.parse(document.getElementById("egg-text").textContent);
@@ -134,24 +135,31 @@
 
     /* ---- hints while browsing: one at a time, with a pause between them ---- */
     const shown = load(visit, "egg-hints") || [];
-    const tips = [
+    const tips = [];
+    const addTip = (tip) => { if (hints.show && tip.target && tip.text && !shown.includes(tip.egg) && !found.includes(tip.egg)) tips.push(tip); };
+    [
         { egg: "name", target: name, side: "below", text: touch ? hints.nameOnPhone : hints.name },
         { egg: "portrait", target: face, side: "below", text: hints.portrait },
         { egg: "skills", target: $$("#skills h2"), side: "right", text: touch ? "" : hints.skills },   // typing needs a keyboard
         { egg: "hobbies", target: $$("#hobbies h2"), side: "right", text: hints.hobbies }
-    ].filter((tip) => tip.target && tip.text && !shown.includes(tip.egg) && !found.includes(tip.egg));
+    ].forEach(addTip);
+    window.Eggs = {
+        hint: addTip,
+        found(egg) { find(egg); if (hintEgg === egg) hideHint(); }
+    };
     const inView = (el) => { const r = el.getBoundingClientRect(); const middle = r.top + r.height / 2; return r.top > 60 && middle < window.innerHeight - 30; };
-    if (hints.show && tips.length) {
+    let hintEgg = "";
+    if (hints.show) {
         lastHint = Date.now() - 2500;
-        const timer = setInterval(() => {
-            if (hintTarget || isOn() || document.hidden || Date.now() - lastHint < 5000 || HM.modal.style.display === "flex") return;
+        setInterval(() => {
+            if (!tips.length || hintTarget || isOn() || document.hidden || Date.now() - lastHint < 5000 || HM.modal.style.display === "flex") return;
             const i = tips.findIndex((tip) => !found.includes(tip.egg) && inView(tip.target));
             if (i < 0) return;
             const [tip] = tips.splice(i, 1);
             shown.push(tip.egg);
             save(visit, "egg-hints", shown);
             showHint(tip.text, tip.target, tip.side, 4500);
-            if (!tips.length) clearInterval(timer);
+            hintEgg = tip.egg;
         }, 500);
     }
 

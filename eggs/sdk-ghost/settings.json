@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "attachTo": "Platform SDKs",
+  "hint": "Something is haunting my SDKs 👻",
+  "next": "scroll or click for next",
+  "nextOnPhone": "tap for next",
+  "sdks": [
+    { "name": "Caching library", "does": "Invalidate, refresh, polling" },
+    { "name": "Observability integration", "does": "Trace propagation, standard logging" }
+  ]
+}

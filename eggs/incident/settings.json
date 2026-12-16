@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "attachTo": "Early failure detection",
+  "hint": "Something breaks here 👀",
+  "title": "Monitoring",
+  "steps": [
+    "🔴 demo-service is down",
+    "🟡 Synthetic check caught it, rolling back",
+    "🟢 Fixed. No user noticed."
+  ]
+}

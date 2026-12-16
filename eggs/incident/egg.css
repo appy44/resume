@@ -1,0 +1,8 @@
+.incident { position: fixed; left: 18px; bottom: 18px; z-index: 950; box-sizing: border-box; width: min(370px, calc(100vw - 36px)); min-height: 142px; padding: 14px 18px; border-radius: 14px; background: #14202e; color: #fff; font-size: 15px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease, visibility .3s; pointer-events: none; }
+.incident.show { opacity: 1; visibility: visible; transform: none; }
+.incident p { display: flex; gap: 10px; margin: 8px 0 0; color: #fff; animation: incident-line .3s ease-out; }
+.incident time { flex: none; color: #9fb3c8; font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 21px; }
+#architecture .incident-down i { background: #c62828; color: #fff; animation: incident-shake .35s linear infinite; }
+#architecture .incident-ok i { background: #1b7a45; color: #fff; }
+@keyframes incident-line { from { opacity: 0; transform: translateY(6px); } }
+@keyframes incident-shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }

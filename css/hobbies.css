@@ -42,5 +42,6 @@
 @keyframes hobby-road { to { background-position-x: -32px; } }
 @keyframes hobby-bump { to { transform: translateY(-2px) rotate(-2deg); } }
 
-.page-ball { position: fixed; left: -60px; bottom: 12px; z-index: 9998; font-size: 48px; line-height: 1; pointer-events: none; }
+.page-ball, .page-ball div, .page-ball span { display: block; will-change: transform; }
+.page-ball { position: fixed; left: -70px; bottom: 12px; z-index: 9998; font-size: 48px; line-height: 1; pointer-events: none; }
 @media (max-width: 768px) { .hobbies { grid-template-columns: minmax(0, 1fr); } .hobby { height: 150px; } .hobby.on .hobby-name { transform: translateY(-86px); } .hobby-note { top: 44px; } }

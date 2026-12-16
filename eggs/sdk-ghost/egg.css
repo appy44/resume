@@ -1,0 +1,12 @@
+.ghost-item { position: relative; }
+.ghost-item h3, .ghost-item > p { transition: opacity .3s ease, transform .35s ease, filter .3s ease; }
+.haunted h3, .haunted > p { opacity: 0; transform: translateY(-10px); filter: blur(5px); }
+.ghost { position: absolute; left: 60px; right: 0; top: 0; opacity: 0; transform: translateY(12px); filter: blur(6px); transition: opacity .3s ease, transform .35s ease, filter .3s ease; pointer-events: none; }
+.ghost.here { opacity: 1; transform: none; filter: none; }
+.ghost.gone { transform: translateY(-12px); }
+.ghost p { margin: 0; }
+.ghost .ghost-name { color: #c92a5b; font-size: 1.1em; font-weight: 700; line-height: 1.4; }
+[data-theme=night] .ghost .ghost-name { color: #ff7fa8; }
+.ghost .ghost-more { font-size: .85em; opacity: .75; }
+.haunted > i { animation: ghost-float 1.6s ease-in-out infinite alternate; }
+@keyframes ghost-float { to { transform: translateY(-5px); } }
