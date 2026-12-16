@@ -14,6 +14,7 @@ Change the text in `content/`. Never edit `index.html`: it is created by the bui
 | Skills | `content/skills.json` |
 | Education | `content/education.json` |
 | Footer | `content/footer.json` |
+| Copy protection: messages, on/off | `content/protection.json` |
 | Project showcase | `showcase/projects.config.js` |
 | CV | replace `cv/Mayur_Sontale_CV.pdf`, keep the name |
 

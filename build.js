@@ -41,9 +41,10 @@ function build() {
         head: render("head", site),
         sections: site.sections.map((name) => render(name, site)).join("\n\n"),
         footer: render("footer", site),
-        hireMe: render("hire-me", site)
+        hireMe: render("hire-me", site),
+        protection: render("protection", site)
     };
-    const page = fs.readFileSync(at("templates", "page.html"), "utf8").replace(/<!-- (head|sections|footer|hireMe) -->/g, (_, key) => parts[key]);
+    const page = fs.readFileSync(at("templates", "page.html"), "utf8").replace(/<!-- (head|sections|footer|hireMe|protection) -->/g, (_, key) => parts[key]);
     fs.writeFileSync(at("index.html"), page);   // only reached when every section is fine
     console.log(`Built index.html (${site.sections.length} sections)`);
 }

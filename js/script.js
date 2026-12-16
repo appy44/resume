@@ -48,25 +48,6 @@ const HM = {
 HM.modal.addEventListener("click", (e) => { if (e.target === HM.modal) HM.close(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && HM.modal.style.display === "flex") HM.close(); });
 
-// Right-click blocker
-$(document).on("contextmenu", function (e) {
-    e.preventDefault();
-    const toast = $("#rightClickToast");
-    toast.stop(true, true).fadeIn(200).delay(2000).fadeOut(400);
-});
-
-// Block dev tools access
-document.addEventListener("keydown", function (e) {
-    if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) ||
-        (e.ctrlKey && e.key === "U")
-    ) {
-        e.preventDefault();
-        alert("Hello Detective !. Developer tools are off-limits 😅");
-    }
-});
-
 // Googly eyes
 (function () {
     const eyes = document.querySelectorAll('.eye');
