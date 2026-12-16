@@ -15,7 +15,7 @@ module.exports = (d, { site, esc }) => {
             ${title}
             <h1>${esc(d.greeting)} <span class="highlight">${esc(site.name)}</span></h1>
             <div class="tagline">
-${d.lines.map((x) => `                <p>${bars(x)}</p>`).join("\n")}
+${d.lines.map((x, i) => `                <p${i + 1 === d.shineLine ? ' class="shine"' : ""}>${bars(x)}</p>`).join("\n")}
             </div>
             <div class="hero-actions">
                 <button class="hire-btn hm-trigger" type="button" onclick="HM.open()">${esc(d.hireButton)}</button>
